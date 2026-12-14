@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility — JAR.</title>
+<meta name="description" content="Accessibility Statement for jar.marketing, JAR Agency.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Geist+Mono:wght@400;500&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body id="top">
+<a class="skip" href="#doc">Skip to content</a>
+<header class="lg-nav">
+  <a href="index.html" class="logo" aria-label="JAR home">jar<i>.</i></a>
+  <a href="index.html" class="back mono">← Back to site</a>
+</header>
+
+<main>
+  <section class="lg-head">
+    <span class="mono kicker">Legal · JAR Agency</span>
+    <h1>Accessibility Statement</h1>
+    <p class="mono upd">Last updated <span>August 25, 2026</span></p>
+    <svg class="lg-lines" viewBox="0 0 600 120" aria-hidden="true"><path d="M0 100 H180 V40 H380 V80 H600"/><circle cx="180" cy="40" r="4"/><circle cx="380" cy="80" r="4"/></svg>
+  </section>
+
+  <div class="lg-body">
+    <aside class="lg-side">
+      <nav class="docs" aria-label="Legal pages"><span class="mono">Documents</span><a href="privacy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="terms.html">Terms of Use</a><a href="accessibility.html" aria-current="page">Accessibility</a><a href="#" data-cookie-settings>Cookie Settings</a></nav>
+      <nav class="toc" aria-label="On this page"><span class="mono">On this page</span><a href="#our-commitment"><span class="mono">01</span>Our Commitment</a><a href="#how-we-approach-accessibility"><span class="mono">02</span>How We Approach Accessibility</a><a href="#ongoing-improvement"><span class="mono">03</span>Ongoing Improvement</a><a href="#contact-us"><span class="mono">04</span>Contact Us</a></nav>
+    </aside>
+    <article id="doc" class="doc">
+<h2 id="our-commitment"><span class="mono">01</span>Our Commitment</h2>
+<p>JAR Agency is committed to making jar.marketing welcoming and usable for as many people as possible, including people with disabilities. We want visitors to be able to learn about our services, submit an inquiry, and book a discovery call with as little friction as possible.</p>
+<h2 id="how-we-approach-accessibility"><span class="mono">02</span>How We Approach Accessibility</h2>
+<p>As we build and improve the Website, we aim to use accessible design and content practices, including:</p>
+<ul>
+<li>Clear structure and headings that help visitors and screen readers understand page content;</li>
+<li>Keyboard-accessible navigation and interactive elements;</li>
+<li>Readable text, thoughtful color contrast, and layouts that work across common screen sizes;</li>
+<li>Meaningful alternative text or context for important images; and</li>
+<li>Clear labels and instructions for forms, inquiry fields, booking actions, and important media.</li>
+</ul>
+<h2 id="ongoing-improvement"><span class="mono">03</span>Ongoing Improvement</h2>
+<p>Accessibility is an ongoing effort. We review the Website as content, forms, services, and third-party tools change. Some features may rely on platforms we do not control, such as scheduling, forms, or embedded media. If you encounter a barrier, please let us know so we can review it and work toward an appropriate solution or alternative way to access the information or service.</p>
+<p>Need Assistance or Want to Report a Barrier?</p>
+<p>If you have difficulty using jar.marketing, need information in an alternative format, or want to report an accessibility issue, email <a href="mailto:contact@jar.marketing">contact@jar.marketing</a> with the page or feature you were trying to use and a brief description of the issue. We will review accessibility feedback in good faith and make reasonable efforts to respond.</p>
+<h2 id="contact-us"><span class="mono">04</span>Contact Us</h2>
+<p>For accessibility questions or feedback, contact:</p>
+<p class="contact"><span class="mono">JAR Agency</span><a href="mailto:contact@jar.marketing">contact@jar.marketing</a><a href="index.html">jar.marketing</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="lg-foot">
+  <a href="index.html" class="logo">jar<i>.</i></a>
+  <nav aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="terms.html">Terms of Use</a><a href="accessibility.html">Accessibility</a><a href="#" data-cookie-settings>Cookie Settings</a></nav>
+  <div class="mono bar"><span>© <span id="yr">2026</span> JAR. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+/* on-this-page: highlight the section being read */
+const links=[...document.querySelectorAll('.toc a')],heads=links.map(a=>document.querySelector(a.getAttribute('href')));
+const mark=()=>{let k=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.3)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',mark,{passive:true});mark();
+document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+</script>
+<script src="consent.js" defer></script>
+</body>
+</html>

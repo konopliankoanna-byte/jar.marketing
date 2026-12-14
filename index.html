@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAR. — Brand, Websites, Ads &amp; Follow-up for Small Businesses</title>
+<meta name="description" content="JAR builds your brand, website, Meta & Google ads and lead follow-up as one system, run by two founders. Clear packages, honest prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Geist+Mono:wght@400;500&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS — palette & type are swappable; layout carries identity
+   ============================================================ */
+:root{
+  /* JAR palette: one set of colours for the whole site */
+  --ink:#141414;           /* near black: the main background */
+  --graphite:#282828;      /* second dark: cards and raised surfaces */
+  --paper:#F6F5F1;         /* warm white: text on dark, Pricing and FAQ */
+  --paper-2:#F3F0E7;       /* soft cream: cards and panels on the light sections */
+  --accent:#2D4B93;        /* deep blue: the accent on light backgrounds */
+  --accent-lite:#7F96FF;   /* periwinkle: the accent on dark backgrounds */
+  --mute:#777777;          /* grey text on light */
+  --mute-d:rgba(246,245,241,.55); /* grey text on dark */
+  --line:rgba(20,20,20,.14);
+  --line-d:rgba(246,245,241,.16);
+
+  --f-sans:"Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --f-mono:"Geist Mono", ui-monospace, monospace;
+  --f-serif:"Instrument Serif", Georgia, serif;
+  --f-logo:"Montserrat", sans-serif;
+
+  --pad:clamp(16px,2.2vw,32px);
+  --gutter:clamp(12px,1.6vw,24px);
+  --section:clamp(96px,14vw,220px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.smooth{scroll-behavior:auto}
+#smooth-content{width:100%;overflow:visible}
+.smooth .jh-sticky,.smooth .problem .fig,.smooth .faq aside{position:relative;top:auto}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent);color:var(--paper)}
+
+/* ---------- primitives ---------- */
+.wrap{padding-inline:var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
+/* highlights: same sans, thinner, in blue (dark blue on cream, light blue on black) */
+.serif{font-family:inherit;font-style:normal;font-weight:300;letter-spacing:inherit;color:var(--accent)}
+.dark .serif,[data-dark] .serif,.on-dark .serif,footer .serif{color:var(--accent-lite)}
+.mute{color:var(--mute)}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .mute{color:var(--mute-d)}
+.photo{filter:grayscale(1) contrast(1.08) brightness(.96)}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.logo{font-family:var(--f-logo);font-weight:900;letter-spacing:.03em;line-height:1;text-transform:uppercase}
+.logo i{font-style:normal;color:var(--accent)}
+.dark .logo i,.on-dark .logo i{color:var(--accent-lite)}
+
+.label{display:flex;gap:.8em;align-items:baseline}
+.label b{font-weight:500}
+
+.h-display{font-weight:500;letter-spacing:-.055em;line-height:.84;text-transform:uppercase}
+.h-xl{font-weight:500;font-size:clamp(40px,6.4vw,112px);letter-spacing:-.045em;line-height:.92}
+.h-l{font-weight:500;font-size:clamp(30px,3.8vw,64px);letter-spacing:-.035em;line-height:.98}
+.h-m{font-weight:500;font-size:clamp(22px,2vw,32px);letter-spacing:-.02em;line-height:1.08}
+.lead{font-size:clamp(17px,1.35vw,21px);line-height:1.42;letter-spacing:-.01em}
+.body-s{font-size:15px;line-height:1.55}
+
+.btn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 8px 0 22px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:500;transition:background .3s var(--ease),color .3s}
+.btn .dot{width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--paper);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.btn:hover .dot{transform:rotate(-45deg)}
+.btn.ink{background:var(--ink);color:var(--paper)}
+.link{display:inline-flex;gap:.5em;align-items:center;font-size:15px;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px}
+.arrow{display:inline-block;transition:transform .35s var(--ease)}
+a:hover .arrow{transform:translateX(4px)}
+
+/* ---------- reveal motion ---------- */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.line-mask{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.12em} /* room for descenders (g, y, p) */
+.line-mask>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
+.in .line-mask>span,.line-mask.in>span{transform:none}
+/* new images from the jar series keep their colour */
+.photo.jar-world{filter:none}
+.mask-img{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
+.mask-img.in{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.rv,.line-mask>span,.mask-img{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
+
+/* ============================================================
+   0. NAV
+   ============================================================ */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:18px var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:var(--ink);transition:color .35s}
+.nav{background:rgba(246,245,241,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:color .35s,background-color .9s ease,border-color .9s ease,backdrop-filter .9s ease,-webkit-backdrop-filter .9s ease,transform .5s var(--ease)}
+.nav.on-dark{color:var(--paper);background:rgba(20,20,20,.92);border-bottom-color:var(--line-d)}
+/* the footer has its own logo and links, so the top bar steps out of the way there */
+.nav.clear{background-color:rgba(20,20,20,0);border-bottom-color:transparent;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}
+.nav.away,.island.away{transform:translateY(-130%);pointer-events:none}
+.island{transition:transform .5s var(--ease)}
+.nav .logo{font-size:26px}
+.nav .logo i{color:var(--accent)}
+.nav.on-dark .logo i{color:var(--accent-lite)}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:14px}
+.nav ul a{position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .cta{justify-self:end;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500;border:1px solid currentColor;border-radius:999px;padding:9px 16px}
+.nav .cta::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* ============================================================
+   1. HERO
+   ============================================================ */
+.hero{position:relative;min-height:100svh;min-height:max(100svh,720px);color:var(--paper);overflow:hidden;background:var(--ink)}
+.hero-img{position:absolute;inset:-6% 0 0 0;height:112%;width:100%;object-fit:cover;object-position:62% 22%;will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.35) 48%,rgba(10,10,10,.15) 100%),linear-gradient(0deg,rgba(10,10,10,.75) 0%,rgba(10,10,10,0) 45%)}
+.hero-in{position:relative;z-index:2;min-height:inherit;display:grid;grid-template-rows:auto 1fr auto;padding-top:92px;padding-bottom:var(--pad)}
+.hero-meta{align-items:start}
+.hero-meta .c1{grid-column:1/4}
+.hero-meta .c2{grid-column:5/8}
+.hero-meta .c3{grid-column:10/13;text-align:right}
+.hero-mid{align-self:center}
+.hero-stat{grid-column:10/13;justify-self:end;width:min(240px,100%);padding:18px;border:1px solid var(--line-d);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(20,20,20,.28)}
+.hero-stat .n{font-size:56px;font-weight:500;letter-spacing:-.05em;line-height:1;margin:18px 0 8px}
+.hero-bottom{align-items:end;row-gap:28px}
+.hero h1{grid-column:1/10;font-size:clamp(56px,9.3vw,190px)}
+.hero h1 .l2{color:rgba(246,245,241,.42)}
+.hero h1 .l3{color:var(--accent-lite)}
+.hero-copy{grid-column:10/13;padding-bottom:.6vw}
+.hero-copy p{margin-bottom:24px}
+.hero-copy .actions{display:flex;flex-wrap:wrap;gap:18px 22px;align-items:center;margin-bottom:18px}
+.hero-tag{position:absolute;z-index:2;left:var(--pad);top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg)}
+
+/* ============================================================
+   2. MARQUEE
+   ============================================================ */
+.marquee{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+.marquee-track{display:inline-flex;gap:48px;animation:mq 38s linear infinite}
+.marquee span{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;gap:48px;align-items:center}
+.marquee span::after{content:"✳";color:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ============================================================
+   3. PROBLEM
+   ============================================================ */
+.problem{padding-block:var(--section)}
+.problem .top{row-gap:40px}
+.problem .lab{grid-column:1/4}
+.problem h2{grid-column:4/13}
+.problem .serif{color:var(--accent)}
+.problem .body{grid-column:4/9;margin-top:48px}
+.problem .fig{grid-column:1/5;margin-top:120px;position:relative}
+.problem .fig img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.problem .fig figcaption{margin-top:10px;display:flex;justify-content:space-between}
+.pains{grid-column:6/13;margin-top:120px;list-style:none;border-top:1px solid var(--line)}
+.pains li{display:grid;grid-template-columns:64px 1fr;gap:var(--gutter);padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pains q{font-size:clamp(20px,2vw,30px);letter-spacing:-.025em;line-height:1.12;quotes:"“" "”"}
+.pains li:nth-child(even){padding-left:12%}
+.problem .close{grid-column:1/13;margin-top:var(--section);text-align:right}
+.problem .close .h-xl{max-width:14ch;margin-left:auto}
+
+/* ============================================================
+   4. SYSTEM
+   ============================================================ */
+.system{padding-block:var(--section);position:relative}
+.system .head{row-gap:32px;margin-bottom:clamp(64px,8vw,120px)}
+.system .lab{grid-column:1/4}
+.system h2{grid-column:4/11}
+.system .intro{grid-column:4/9}
+.acc{border-top:1px solid var(--line-d)}
+.acc-item{border-bottom:1px solid var(--line-d)}
+.acc-btn{width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:center;padding:30px 0;text-align:left}
+.acc-btn .num{grid-column:1/2}
+.acc-btn .ttl{grid-column:2/7;font-size:clamp(40px,6vw,104px);font-weight:500;letter-spacing:-.05em;line-height:.9;text-transform:uppercase;transition:color .4s,transform .6s var(--ease)}
+.acc-btn .sub{grid-column:8/12;font-size:17px;color:rgba(246,245,241,.6)}
+.acc-btn .pm{grid-column:12/13;justify-self:end;width:44px;height:44px;border:1px solid var(--line-d);border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease),background .3s}
+.acc-item:hover .ttl{transform:translateX(12px)}
+.acc-item.open .ttl{color:var(--accent-lite)}
+.acc-item.open .pm{transform:rotate(45deg);background:var(--paper);color:var(--ink)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--ease)}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-panel>div{overflow:hidden}
+.acc-body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);padding:6px 0 44px}
+.acc-body .img{grid-column:2/5;aspect-ratio:4/5;overflow:hidden}
+.acc-body .img img{width:100%;height:100%;object-fit:cover}
+.acc-body .txt{grid-column:6/10}
+.acc-body .txt h3{margin-bottom:18px}
+.acc-body ul{grid-column:10/13;list-style:none;align-self:end}
+.acc-body li{padding:10px 0;border-top:1px solid var(--line-d);font-size:15px;display:flex;gap:10px}
+.acc-body li::before{content:"—";color:rgba(246,245,241,.4)}
+
+/* ============================================================
+   5. WORK — filmstrip
+   ============================================================ */
+.work{position:relative;min-height:100svh;min-height:max(100svh,760px);color:var(--paper);overflow:hidden;background:var(--ink)}
+.work-bg{position:absolute;inset:0}
+.work-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s var(--ease),transform 2.4s var(--ease)}
+.work-bg img.on{opacity:1;transform:scale(1)}
+.work-bg img.photo{filter:grayscale(1) contrast(1.05) brightness(.62)}
+.work::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,10,10,.7),rgba(10,10,10,.15) 30%,rgba(10,10,10,.25) 55%,rgba(10,10,10,.9))}
+.work-in{position:relative;z-index:2;min-height:inherit;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;padding-top:96px;padding-bottom:var(--pad);row-gap:28px}
+.work .mute{color:rgba(246,245,241,.6)}
+.work-head h2 .mute{color:rgba(246,245,241,.72)}
+.work-title .meta .mute{font-size:11px}
+/* View all work: the one call to action here, in the accent, underline sitting close to the words */
+.work-head .all{align-self:start;color:var(--accent-lite);font-size:16px;border-bottom:0;padding-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:color .25s}
+.work-head .all .arrow{display:inline-block;transition:transform .35s var(--ease)}
+.work-head .all:hover{color:var(--paper)}
+.work-head .all:hover .arrow{transform:translateX(4px)}
+.work-head h2,.work-title .meta,.work-line,.work-head .lab{text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.work-head .lab{grid-column:1/4}
+.work-head h2{grid-column:4/10}
+.work-head .all{grid-column:11/13;justify-self:end}
+.work-title{align-self:end;align-items:end}
+.work-title h3{grid-column:1/8;font-size:clamp(56px,9vw,168px);font-weight:500;letter-spacing:-.055em;line-height:.86;transition:opacity .5s}
+.work-title .meta{grid-column:8/13;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);padding-bottom:12px}
+.work-title .meta div{display:flex;flex-direction:column;gap:6px}
+.work-title .meta .v{font-size:15px;font-family:var(--f-sans);text-transform:none;letter-spacing:0}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid currentColor;border-radius:999px;padding:5px 10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;width:max-content}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.client{color:var(--accent-lite)}
+.strip{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip .th{flex:0 0 auto;width:clamp(120px,14vw,220px);aspect-ratio:4/3;position:relative;overflow:hidden;opacity:.55;transition:width .7s var(--ease),opacity .4s;text-align:left}
+.strip .th img{width:100%;height:100%;object-fit:cover}
+.strip .th span{position:absolute;left:8px;bottom:7px;font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.strip .th.on{width:clamp(180px,22vw,340px);opacity:1}
+.strip .th img{transition:filter .9s var(--ease),transform .9s var(--ease)}
+.strip .th:hover img,.strip .th:focus-visible img{transform:scale(1.1)}
+.strip .th:active img{transform:scale(1.04);transition-duration:.15s}
+.th-expand{position:fixed;z-index:2000;overflow:hidden;pointer-events:none;transition:left .7s cubic-bezier(.7,0,.2,1),top .7s cubic-bezier(.7,0,.2,1),width .7s cubic-bezier(.7,0,.2,1),height .7s cubic-bezier(.7,0,.2,1)}
+.th-expand img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .7s ease}
+.th-expand.go img{filter:grayscale(0)}
+.strip .th:focus-visible{outline:2px solid var(--accent-lite);outline-offset:2px}
+.strip .th:hover{opacity:.9}
+.work-foot{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.prog{display:flex;align-items:center;gap:12px;width:min(320px,50%)}
+.prog .bar{flex:1;height:1px;background:var(--line-d);position:relative}
+.prog .bar i{position:absolute;left:0;top:0;height:1px;background:var(--paper);transition:width .7s var(--ease),left .7s var(--ease)}
+.work-line{font-size:17px;max-width:40ch}
+
+/* ============================================================
+   6. WHY
+   ============================================================ */
+.why{padding-block:var(--section)}
+.why .lab{grid-column:1/4}
+.why h2{grid-column:4/13;font-size:clamp(48px,8.4vw,156px)}
+.why h2 .m{color:var(--mute)}
+.why-list{margin-top:clamp(72px,9vw,140px);row-gap:72px}
+.why-item{border-top:1px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:14px}
+.why-item:nth-child(1){grid-column:1/5}
+.why-item:nth-child(2){grid-column:7/11;margin-top:110px}
+.why-item:nth-child(3){grid-column:3/7}
+.why-item:nth-child(4){grid-column:9/13;margin-top:110px}
+.why-item h3{font-size:clamp(24px,2.2vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.02}
+.why-item p{color:var(--mute);max-width:38ch}
+
+/* ============================================================
+   7. PRICING
+   ============================================================ */
+.pricing{padding-block:var(--section);border-top:1px solid var(--line)}
+.pricing .head{row-gap:28px;margin-bottom:clamp(56px,7vw,110px)}
+.pricing .lab{grid-column:1/4}
+.pricing h2{grid-column:4/11}
+.pricing .intro{grid-column:4/9}
+.plans{border-top:1px solid var(--ink)}
+.plan{grid-column:span 4;padding:26px var(--gutter) 34px 0;display:flex;flex-direction:column;gap:22px;position:relative}
+.plan+.plan{border-left:1px solid var(--line);padding-left:var(--gutter)}
+.plan .row{display:flex;justify-content:space-between;align-items:center}
+.plan h3{font-size:clamp(34px,3.4vw,58px);font-weight:500;letter-spacing:-.045em;line-height:.92}
+.plan .for{font-size:17px;line-height:1.35;min-height:3.9em;max-width:30ch}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.price .v{font-size:clamp(34px,3vw,52px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.price .v small{font-size:.38em;letter-spacing:0;color:var(--mute);font-weight:400;margin-left:2px}
+.plan ul{list-style:none}
+.plan li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.plan li::before{content:"+";font-family:var(--f-mono);color:var(--accent)}
+.plan .btn{align-self:flex-start;margin-top:auto}
+.plan.feat .badge{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.scope-btn{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center;align-self:flex-start;border-bottom:1px solid currentColor;padding-bottom:2px}
+.scope{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.scope.open{grid-template-rows:1fr}
+.scope>div{overflow:hidden}
+.scope h4{font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 6px;color:var(--mute)}
+.scope p,.scope li{font-size:14px}
+.scope li::before{content:"·";color:var(--mute)}
+.scope li{border-bottom:0;padding:4px 0}
+.fine{margin-top:44px;row-gap:24px;border-top:1px solid var(--line);padding-top:24px}
+.fine div{grid-column:span 4;font-size:14px;color:var(--mute)}
+.fine b{color:var(--ink);font-weight:500}
+.notsure{margin-top:72px;background:var(--paper-2);padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:24px;align-items:end}
+.notsure h3{grid-column:1/6}
+.notsure p{grid-column:6/10}
+.notsure .btn{grid-column:10/13;justify-self:end}
+
+/* ============================================================
+   8. FOUNDING
+   ============================================================ */
+.founding{background:var(--accent);color:var(--paper);padding-block:clamp(64px,8vw,120px);overflow:hidden;position:relative}
+.founding .lab{grid-column:1/4}
+.founding h2{grid-column:4/13;font-size:clamp(44px,7vw,132px)}
+.founding p{grid-column:4/9;margin-top:36px}
+.founding .act{grid-column:10/13;align-self:end;justify-self:end}
+.founding .big{position:absolute;right:-2vw;bottom:-5vw;font-size:30vw;font-weight:500;letter-spacing:-.06em;line-height:.8;color:rgba(246,245,241,.07);pointer-events:none}
+
+/* ============================================================
+   9. PROCESS
+   ============================================================ */
+.process{padding-block:var(--section)}
+.process .lab{grid-column:1/4}
+.process h2{grid-column:4/12}
+.steps{margin-top:clamp(64px,8vw,120px);list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter)}
+.step{border-top:1px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:14px}
+.step:nth-child(2){margin-top:60px}.step:nth-child(3){margin-top:120px}.step:nth-child(4){margin-top:180px}
+.step .n{font-size:clamp(64px,7vw,120px);font-weight:300;letter-spacing:-.06em;line-height:.85}
+.step h3{font-size:24px;font-weight:500;letter-spacing:-.025em}
+.step p{font-size:15px;color:var(--mute)}
+
+/* ============================================================
+   10. FOUNDERS
+   ============================================================ */
+.founders{padding-block:var(--section);position:relative;overflow:hidden}
+.founders .lab{grid-column:1/4;margin-bottom:40px}
+.f-a{grid-column:1/6;grid-row:2/4;position:relative}
+.f-b{grid-column:9/13;grid-row:3/5;margin-top:120px;position:relative}
+.f-a img,.f-b img{width:100%;object-fit:cover}
+.f-a img{aspect-ratio:4/5}.f-b img{aspect-ratio:3/4}
+.f-cap{margin-top:12px;display:flex;justify-content:space-between;gap:12px}
+.f-cap b{font-family:var(--f-sans);font-weight:500;font-size:20px;letter-spacing:-.02em;text-transform:none}
+.ph{position:absolute;top:12px;left:12px;background:rgba(20,20,20,.7);color:var(--paper);padding:5px 8px}
+.founders h2{grid-column:4/13;grid-row:2/3;z-index:2;align-self:center;font-size:clamp(56px,9.4vw,180px);mix-blend-mode:difference;color:var(--paper);pointer-events:none}
+.f-text{grid-column:6/9;grid-row:3/4;align-self:start;margin-top:56px;display:flex;flex-direction:column;gap:20px}
+.f-quote{grid-column:1/7;grid-row:4/5;margin-top:72px;font-size:clamp(28px,3vw,48px);line-height:1.05}
+
+/* ============================================================
+   11. FAQ
+   ============================================================ */
+.faq{padding-block:var(--section);border-top:1px solid var(--line)}
+.faq aside{grid-column:1/5;position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:28px}
+.faq-list{grid-column:6/13;border-top:1px solid var(--ink)}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;display:flex;justify-content:space-between;gap:24px;padding:24px 0;text-align:left;font-size:clamp(19px,1.6vw,24px);letter-spacing:-.02em;line-height:1.2}
+.q button i{font-style:normal;font-family:var(--f-mono);font-size:18px;transition:transform .5s var(--ease)}
+.q.open button i{transform:rotate(45deg)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{padding:0 10% 26px 0;color:var(--mute)}
+
+/* ============================================================
+   12. CONTACT
+   ============================================================ */
+.contact{padding-block:var(--section) clamp(64px,8vw,120px)}
+.contact .lab{grid-column:1/4}
+.contact h2{grid-column:1/8;margin-top:36px;font-size:clamp(48px,6.6vw,124px)}
+.contact h2 .serif{color:var(--accent-lite)}
+.contact .intro{grid-column:1/6;margin-top:36px}
+.c-direct{grid-column:1/6;margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+.c-direct div{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line-d);padding-top:14px}
+.c-direct a{font-size:15px}
+form{grid-column:8/13;grid-row:1/5;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;align-self:end}
+.fld{display:flex;flex-direction:column;border-bottom:1px solid var(--line-d);padding:16px 0 10px;grid-column:span 2}
+.fld.half{grid-column:span 1}
+.fld label{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(246,245,241,.55);margin-bottom:6px}
+.fld input,.fld select,.fld textarea{background:transparent;border:0;outline:0;color:var(--paper);font:inherit;font-size:17px;padding:4px 0;resize:none;appearance:none;-webkit-appearance:none;border-radius:0}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F6F5F1' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;padding-right:20px}
+.fld select option{color:var(--ink)}
+.fld input::placeholder,.fld textarea::placeholder{color:rgba(246,245,241,.3)}
+.fld:focus-within{border-color:var(--paper)}
+.consent{grid-column:span 2;display:flex;gap:12px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:rgba(246,245,241,.6);margin-top:18px}
+.consent a,.consent-note a{color:var(--paper);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .25s}
+.consent a:hover,.consent-note a:hover{color:var(--accent-lite)}
+.consent input{margin-top:3px;accent-color:var(--accent-lite);width:16px;height:16px;flex:0 0 auto}
+.form-foot{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:22px;flex-wrap:wrap}
+.form-foot small{font-size:12px;color:rgba(246,245,241,.5);max-width:34ch}
+.form-ok{grid-column:span 2;display:none;padding:18px;border:1px solid var(--line-d);font-size:15px}
+
+/* ============================================================
+   13. FOOTER
+   ============================================================ */
+footer{background:var(--ink);color:var(--paper);padding-top:clamp(48px,6vw,96px);border-top:1px solid var(--line-d)}
+.f-top{row-gap:40px;padding-bottom:56px}
+.f-brand{grid-column:1/5;display:flex;flex-direction:column;gap:14px}
+.f-brand .logo{font-size:34px}
+.f-col{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.f-col .mono{margin-bottom:8px}
+.f-col a{width:max-content;opacity:.85}.f-col a:hover{opacity:1}
+.f-ex{grid-column:7/9}.f-ct{grid-column:9/11}.f-lg{grid-column:11/13}
+.f-lg a[aria-disabled]{opacity:.45;cursor:default}
+.f-bar a[href="#top"]{color:var(--accent-lite);transition:opacity .25s}
+.f-bar a[href="#top"]:hover{opacity:.75}
+.f-bar{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--line-d);flex-wrap:wrap}
+.f-mark{position:relative;height:clamp(170px,27vw,470px);overflow:hidden;margin-inline:calc(var(--pad)*-1)}
+.f-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.f-mark::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--ink) 0%,rgba(20,20,20,.25) 60%,rgba(20,20,20,.55))}
+.f-mark .logo{position:absolute;z-index:2;left:50%;bottom:-0.17em;transform:translateX(-50%);font-size:37vw;color:var(--paper);white-space:nowrap}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1024px){
+  .nav ul{display:none}
+  .nav{grid-template-columns:1fr auto}
+  .hero h1{grid-column:1/13}
+  .hero-copy{grid-column:1/9}
+  .hero-stat{display:none}
+  .hero-meta .c2{display:none}
+  .hero-meta .c3{grid-column:7/13}
+  .acc-btn .sub{display:none}
+  .acc-btn .ttl{grid-column:2/11}
+  .acc-body .img{grid-column:2/6}.acc-body .txt{grid-column:7/13}.acc-body ul{grid-column:2/13;margin-top:24px}
+  .work-title h3{grid-column:1/13}
+  .work-title .meta{grid-column:1/13}
+  .plan{grid-column:1/13;border-left:0!important;padding-left:0!important;border-bottom:1px solid var(--line)}
+  .fine div{grid-column:span 12}
+  .notsure h3,.notsure p{grid-column:1/13}.notsure .btn{grid-column:1/13;justify-self:start}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(n){margin-top:0}.step:nth-child(even){margin-top:60px}
+  .contact h2,.contact .intro,.c-direct{grid-column:1/13}
+  form{grid-column:1/13;grid-row:auto;margin-top:56px}
+  .f-brand{grid-column:1/13}.f-ex{grid-column:1/5}.f-ct{grid-column:5/9}.f-lg{grid-column:9/13}
+}
+@media (max-width:720px){
+  :root{--section:96px}
+  .lab,.problem .lab,.system .lab,.why .lab,.pricing .lab,.process .lab,.founding .lab,.founders .lab,.work-head .lab{grid-column:1/13!important;margin-bottom:20px}
+  .problem h2,.problem .body,.system h2,.system .intro,.why h2,.pricing h2,.pricing .intro,.process h2,.founding h2,.founding p,.work-head h2{grid-column:1/13}
+  .work-head .all{grid-column:1/13;justify-self:start}
+  .hero-meta .c3{display:none}.hero-meta .c1{grid-column:1/13}
+  .hero-copy{grid-column:1/13}
+  .hero-tag{display:none}
+  .problem .fig{grid-column:1/13;margin-top:64px}
+  .pains{grid-column:1/13;margin-top:56px}
+  .pains li:nth-child(even){padding-left:0}
+  .acc-btn{padding:22px 0}.acc-btn .ttl{grid-column:2/12;font-size:40px}
+  .acc-body .img{grid-column:1/13;aspect-ratio:16/10}.acc-body .txt{grid-column:1/13;margin-top:20px}.acc-body ul{grid-column:1/13}
+  .work-title .meta{grid-template-columns:1fr 1fr}
+  .work-foot{flex-wrap:wrap}.prog{width:100%}
+  .why-item:nth-child(n){grid-column:1/13;margin-top:0}
+  .why-list{row-gap:40px}
+  .founding .act{grid-column:1/13;justify-self:start;margin-top:32px}
+  .steps{grid-template-columns:1fr}.step:nth-child(n){margin-top:0}
+  .founders h2{grid-column:1/13;grid-row:1/2;mix-blend-mode:normal;color:var(--ink);margin-bottom:32px}
+  .founders .lab{grid-row:auto}
+  .f-a{grid-column:1/10;grid-row:auto}.f-b{grid-column:4/13;grid-row:auto;margin-top:40px}
+  .f-text,.f-quote{grid-column:1/13;grid-row:auto;margin-top:40px}
+  .faq aside,.faq-list{grid-column:1/13;position:static}
+  .faq-list{margin-top:40px}
+  .c-direct{grid-template-columns:1fr}
+  .fld.half{grid-column:span 2}
+  .f-ex,.f-ct,.f-lg{grid-column:span 6}
+  .f-brand{grid-column:1/13}
+}
+
+/* ---------- mobile menu: an "island" pill that stretches open (after GreenSock's menu pattern) ---------- */
+.island,.menu-overlay{display:none}
+@media (max-width:1024px){
+  .nav .cta{display:none}
+  .nav{padding-block:17px}
+  .island{display:flex;position:fixed;top:8px;right:var(--pad);z-index:1000;align-items:center;justify-content:space-between;padding:4px;background:var(--graphite);border:1px solid var(--line-d);border-radius:999px;white-space:nowrap;overflow:hidden;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+  .menu-btn{height:36px;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 4px 0 12px;color:var(--paper);font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .menu-btn .mb-label{display:inline-block}
+  .menu-btn .ic{width:36px;height:36px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+  .menu-btn svg{overflow:visible;display:block}
+  .menu-btn:focus-visible{outline:2px solid var(--accent-lite);outline-offset:3px;border-radius:999px}
+  .menu-overlay{display:block;position:fixed;inset:0;z-index:900;pointer-events:none}
+  .menu-backdrop{position:absolute;inset:0;background:rgba(20,20,20,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0}
+  .menu-panel{position:absolute;visibility:hidden;top:68px;right:var(--pad);width:min(calc(100vw - 2*var(--pad)),420px);background:var(--graphite);border:1px solid var(--line-d);border-radius:22px;padding:6px}
+  .menu-panel nav{display:flex;flex-direction:column}
+  .menu-link{display:flex;align-items:baseline;justify-content:space-between;padding:18px 16px;color:var(--paper);font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1;transition:color .2s}
+  .menu-link+.menu-link{border-top:1px solid var(--line-d)}
+  .menu-link .link-num{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--mute-d);transition:color .2s}
+  .menu-link:hover,.menu-link:focus-visible{color:var(--accent-lite)}
+  .menu-link:hover .link-num{color:var(--accent-lite)}
+  .menu-link:focus-visible{outline:2px solid var(--accent-lite);outline-offset:-2px;border-radius:14px}
+  .menu-panel .btn{width:100%;justify-content:space-between;margin-top:6px}
+}
+@media (max-width:420px){.menu-btn .mb-label{display:none}.menu-btn{padding-left:0}}
+/* ---------- JAR hero (3D jar, scroll-driven) ---------- */
+.jar-hero{height:400vh;min-height:0;overflow:visible;background:var(--ink)}
+.jar-hero::before{display:none}
+.jh-sticky{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;background:var(--ink)}
+.jh-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.jar-hero .hero-in{height:100%;min-height:0;pointer-events:none}
+.jar-hero .hero-in a{pointer-events:auto}
+.jar-hero h1 .l2{color:rgba(246,245,241,.42)}
+.jar-hero h1 .logo{font-weight:900;letter-spacing:.01em;color:var(--paper)}
+.jar-hero h1 .logo i{color:var(--accent-lite)}
+.jh-cue{grid-column:11/13;justify-self:end;text-align:right}
+.jh-cue .arrow{animation:jhBob 1.8s var(--ease) infinite}
+@keyframes jhBob{50%{transform:translateY(5px)}}
+.jh-fade{will-change:opacity,transform}
+
+.jh-items{position:absolute;inset:0;z-index:3;pointer-events:none}
+.jh-card{position:absolute;left:0;top:0;width:clamp(200px,17vw,260px);opacity:0;will-change:transform,opacity;transform-origin:50% 50%}
+.jh-k{color:var(--accent-lite);margin-bottom:8px}
+.jh-ui{background:var(--paper);color:var(--ink);border-radius:10px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);font-size:12.5px;line-height:1.35}
+.jh-web .bar{display:flex;align-items:center;gap:4px;padding-bottom:9px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:9.5px;color:#777}
+.jh-web .bar i{width:6px;height:6px;border-radius:50%;background:#d6d3cb}
+.jh-web .bar span{margin-left:8px}
+.jh-web .pg{padding:16px 2px 4px;display:grid;gap:12px}
+.jh-web .pg b{font-size:21px;font-weight:600;letter-spacing:-.04em;line-height:.98;text-transform:uppercase}
+.jh-web .cta{justify-self:start;background:var(--ink);color:var(--paper);border-radius:99px;padding:6px 11px;font-size:11px}
+.jh-ad .hd{display:flex;gap:8px;align-items:center;font-size:11px;line-height:1.2;color:#777}
+.jh-ad .hd b{color:var(--ink);font-weight:600}
+.jh-ad .hd i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700}
+.jh-ad .img{margin:10px -12px;height:92px;background:linear-gradient(135deg,#2D4B93,#141414 75%);display:flex;align-items:flex-end;padding:10px 12px}
+.jh-ad .img span{color:var(--paper);font-size:20px;font-weight:600;letter-spacing:-.04em;line-height:.95;text-transform:uppercase}
+.jh-ad .ft{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px}
+.jh-ad .ft em{font-style:normal;background:var(--paper-2);border-radius:6px;padding:5px 8px;white-space:nowrap}
+.jh-sms{display:grid;gap:8px}
+.jh-sms p{max-width:88%;padding:8px 10px;border-radius:14px}
+.jh-sms .out{background:var(--accent);color:var(--paper);justify-self:end;border-bottom-right-radius:4px}
+.jh-sms .in{background:var(--paper-2);justify-self:start;border-bottom-left-radius:4px}
+.jh-sms .mono{font-size:9.5px;justify-self:end}
+.jh-cal{display:grid;gap:6px}
+.jh-cal b{font-size:18px;font-weight:600;letter-spacing:-.03em}
+.jh-cal .ok{font-size:9.5px;color:#1f7a45;margin-top:4px}
+
+.jh-end{position:absolute;left:0;right:0;bottom:clamp(20px,4vh,44px);z-index:4;text-align:center;opacity:0;display:grid;gap:10px;justify-items:center;pointer-events:none}
+.jh-end-t{font-size:clamp(26px,3.2vw,52px);font-weight:500;letter-spacing:-.045em;line-height:1}
+.jh-end-t .serif{color:var(--accent-lite)}
+
+/* minimal hero: the jar leads, text stays quiet */
+.jh-low{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:24px}
+.jar-hero .jh-h1{grid-column:auto;font-weight:500;font-size:clamp(30px,3.1vw,54px);letter-spacing:-.045em;line-height:1;text-transform:none}
+.jar-hero .jh-h1 .l2{color:rgba(246,245,241,.45)}
+.jh-h1 .logo{font-size:.92em;letter-spacing:.01em;color:var(--paper)}
+.jh-h1 .logo i{color:var(--accent-lite)}
+.jh-scroll{justify-self:center;padding-bottom:6px}
+.jh-scroll .arrow{animation:jhBob 1.8s var(--ease) infinite}
+.jh-act{justify-self:end}
+.jh-in{animation:jhIn 1.2s .9s var(--ease) both}
+@keyframes jhIn{from{opacity:0;transform:translateY(16px)}}
+.jh-low{padding-bottom:8px}
+@media (max-width:720px){
+  .jh-low{grid-template-columns:1fr;gap:20px}
+  .jh-scroll{display:none}
+  .jh-act{justify-self:start}
+  .jar-hero .jh-h1{font-size:clamp(24px,6.9vw,34px)}
+}
+
+
+.jh-canvas{z-index:2;pointer-events:none}
+.jar-hero .hero-in{z-index:3}
+
+@media (max-width:720px){
+  .jar-hero{height:360vh}
+  .jar-hero .hero-copy .lead,.jar-hero .hero-copy>.mono{display:none}
+  .jh-card{width:43vw}
+  .jh-ui{padding:9px;font-size:11px}
+  .jh-web .pg b,.jh-ad .img span{font-size:16px}
+  .jh-ad .img{height:64px}
+  .jh-cal b{font-size:14px}
+  .jh-ad .ft span{display:none}
+}
+
+/* ---------- line direction: black site, white lines, cream pauses for Pricing and FAQ ---------- */
+body{background:var(--ink)}
+.pricing,.faq{background:var(--paper)}
+.dark .problem-x{}
+.problem.dark .serif{color:var(--accent-lite)}
+.why.dark .why-item,.process.dark .step{border-top-color:rgba(246,245,241,.22)}
+.why.dark .why-item p,.process.dark .step p{color:var(--mute-d)}
+.why.dark h2 .m{color:rgba(246,245,241,.4)}
+.problem .fig canvas{display:block;width:100%;aspect-ratio:3/4}
+@media (min-width:721px){.problem .fig{position:sticky;top:90px;align-self:start}}
+/* mobile: the jar comes after the pains, right before the line that puts it back together */
+@media (max-width:720px){.problem .fig{order:1;margin-top:56px}.problem .close{order:2;margin-top:48px}}
+.founding{background:var(--graphite);border-block:1px solid var(--line-d)}
+.founding .lab b{color:var(--accent-lite)}
+.founding .big{color:transparent;-webkit-text-stroke:1px rgba(246,245,241,.16)}
+/* services: one morphing figure, drawn in dots */
+.acc-body .img{position:relative;border:1px solid var(--line-d)}
+.acc-body .img canvas.morph{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* process: one line through the steps */
+.process .steps{position:relative}
+.process.dark .step{border-top-color:transparent}
+.steps-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.sl-base{fill:none;stroke:rgba(246,245,241,.16);stroke-width:1}
+.sl-line{fill:none;stroke:var(--paper);stroke-width:1.2}
+.sl-node{fill:var(--ink);stroke:rgba(246,245,241,.4);stroke-width:1;transition:fill .4s,stroke .4s}
+.sl-node.on{fill:var(--paper);stroke:var(--paper)}
+.sl-head{fill:var(--accent-lite);transition:opacity .3s}
+/* founders: real photos in a thin frame with corner marks */
+.f-a img,.f-b img{border:1px solid rgba(246,245,241,.14)}
+.f-a::before,.f-b::before{content:"";position:absolute;inset:-12px;z-index:3;pointer-events:none;
+ --c:rgba(246,245,241,.85);--l:18px;
+ background:linear-gradient(var(--c),var(--c)) 0 0/var(--l) 1px,linear-gradient(var(--c),var(--c)) 0 0/1px var(--l),
+ linear-gradient(var(--c),var(--c)) 100% 0/var(--l) 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px var(--l),
+ linear-gradient(var(--c),var(--c)) 0 100%/var(--l) 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px var(--l),
+ linear-gradient(var(--c),var(--c)) 100% 100%/var(--l) 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px var(--l);background-repeat:no-repeat}
+/* smaller photos, sharp, soft black and white with a light vignette */
+.f-a{grid-column:1/4}.f-b{grid-column:10/13}
+.f-a,.f-b{align-self:start}
+.f-pic{position:relative;overflow:hidden}
+.f-a img,.f-b img{display:block;height:auto;filter:grayscale(1) contrast(1.06) brightness(.93)}
+.f-a img{aspect-ratio:3/4;object-position:50% 20%}
+.f-b img{object-position:72% 30%}
+.f-pic .haze{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s .3s;
+ /* deep vignette: the bright studio wall falls off into the page's near-black */
+ background:radial-gradient(95% 85% at 50% 40%,rgba(20,20,20,0) 55%,rgba(20,20,20,.28) 100%),linear-gradient(rgba(170,170,166,.06),rgba(170,170,166,.06))}
+.mask-img.in+.haze{opacity:1}
+@media (max-width:1024px) and (min-width:721px){.f-a{grid-column:1/5}.f-b{grid-column:9/13}}
+@media (max-width:720px){.founders.dark h2{color:var(--paper)}.process .step{padding-left:30px}
+  .f-a{grid-column:1/8}.f-b{grid-column:6/13}}
+/* footer: just the big logo */
+.f-mark::before{display:none}
+.f-mark{background:none}
+.pricing .btn.ink:hover,.faq .btn.ink:hover{background:var(--accent)}
+/* ---------- pricing: compact cards, they react to the pointer ---------- */
+.plans{border-top:0;column-gap:14px;row-gap:14px;align-items:start}
+.plan,.plan+.plan{grid-column:span 4;padding:24px 24px 26px!important;gap:16px;border:1px solid rgba(40,40,40,.12)!important;border-radius:18px;background:var(--paper-2);
+  transition:transform .5s var(--ease),border-color .4s,box-shadow .5s var(--ease);overflow:hidden;isolation:isolate}
+.plan:hover{transform:translateY(-6px);border-color:var(--accent)!important}
+.plan h3{font-size:clamp(28px,2.3vw,38px);letter-spacing:-.04em;line-height:.95;padding-right:72px}
+.plan .for{font-size:15px;color:var(--mute)}
+.price{padding:14px 0}
+.price .v{font-size:clamp(28px,2.1vw,36px)}
+.plan li{font-size:14px;padding:7px 0}
+.plan li::before{transition:color .3s,transform .4s var(--ease)}
+.plan:hover li::before{color:var(--accent);transform:rotate(90deg)}
+.plan:hover li:nth-child(2)::before{transition-delay:.05s}.plan:hover li:nth-child(3)::before{transition-delay:.1s}.plan:hover li:nth-child(4)::before{transition-delay:.15s}.plan:hover li:nth-child(5)::before{transition-delay:.2s}
+.plan .btn{align-self:stretch;justify-content:space-between}
+/* line glyph in the corner of each card, drawn when the card appears and again on hover */
+.plan .glyph{position:absolute;top:58px;right:22px;width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;opacity:.85}
+.plan .glyph *{stroke-dasharray:var(--len,200);stroke-dashoffset:var(--len,200);transition:stroke-dashoffset 1.2s var(--ease)}
+.plan.drawn .glyph *{stroke-dashoffset:0}
+.plan .glyph .acc{stroke:var(--accent);fill:var(--accent)}
+/* the flagship is the one dark card */
+.plan.feat{background:var(--graphite);color:var(--paper);border-color:var(--graphite)!important}
+.plan.feat:hover{border-color:var(--accent-lite)!important}
+.plan.feat .mute,.plan.feat .for,.plan.feat .price .v small,.plan.feat .scope h4{color:var(--mute-d)}
+.plan.feat .price,.plan.feat li{border-color:rgba(246,245,241,.14)}
+.plan.feat li::before,.plan.feat:hover li::before{color:var(--accent-lite)}
+.plan.feat .glyph .acc{stroke:var(--accent-lite);fill:var(--accent-lite)}
+.plan.feat .badge{background:var(--accent-lite);border-color:var(--accent-lite);color:var(--ink)}
+.plan.feat .btn.ink{background:var(--paper);color:var(--ink)}
+.plan.feat .btn.ink:hover{background:var(--accent-lite)}
+@media (max-width:1024px){.plan,.plan+.plan{grid-column:1/13}}
+/* footer ring: behind the wordmark and in front of it; the front half inverts over the letters */
+.fm-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fm-back{z-index:1}.fm-front{z-index:3;mix-blend-mode:difference}
+footer .logo i{color:var(--accent-lite)}
+.f-mark .logo i{display:inline-block;animation:fmDot 6s ease-in-out infinite}
+@keyframes fmDot{0%,100%{transform:translateY(0)}50%{transform:translateY(-.035em)}}
+@media (prefers-reduced-motion:reduce){.f-mark .logo i{animation:none}}
+</style>
+</head>
+<body id="top">
+
+<!-- ======================= 0. NAV ======================= -->
+<header class="nav on-dark clear">
+  <a href="#top" class="logo" aria-label="JAR home">jar<i>.</i></a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="cta">Book a call</a>
+</header>
+
+<!-- mobile menu: the island and its panel (shown at 1024px and below) -->
+<div class="island">
+  <button class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="menu-overlay" aria-label="Open navigation menu">
+    <span class="mb-label">Menu</span>
+    <span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <line class="bar bar-top" x1="2" y1="5" x2="14" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line class="bar bar-mid" x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line class="bar bar-bot" x1="2" y1="11" x2="14" y2="11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg></span>
+  </button>
+</div>
+<div class="menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="menu-backdrop"></div>
+  <div class="menu-panel">
+    <nav>
+      <a class="menu-link" href="#work" tabindex="-1"><span>Work</span><span class="link-num">01</span></a>
+      <a class="menu-link" href="#services" tabindex="-1"><span>Services</span><span class="link-num">02</span></a>
+      <a class="menu-link" href="#pricing" tabindex="-1"><span>Pricing</span><span class="link-num">03</span></a>
+      <a class="menu-link" href="#process" tabindex="-1"><span>Process</span><span class="link-num">04</span></a>
+      <a class="menu-link" href="#faq" tabindex="-1"><span>FAQ</span><span class="link-num">05</span></a>
+    </nav>
+    <a href="#contact" class="btn menu-link-cta" tabindex="-1">Book a free strategy call <span class="dot"><span class="arrow">→</span></span></a>
+  </div>
+</div>
+
+<div id="smooth-wrapper"><div id="smooth-content">
+<main>
+<!-- ======================= 1. HERO ======================= -->
+<section data-dark class="hero jar-hero" id="hero" aria-label="Intro">
+  <div class="jh-sticky grain">
+    <canvas class="jh-canvas" aria-hidden="true"></canvas>
+    <div class="hero-in wrap jh-min">
+      <div></div>
+      <div></div>
+      <div class="jh-low jh-fade">
+        <h1 class="jh-h1">
+          <span class="line-mask"><span>Everything you need to grow.</span></span>
+          <span class="line-mask l2"><span>In one <b class="logo">jar<i>.</i></b></span></span>
+        </h1>
+        <div class="jh-scroll mono mute jh-in">Scroll to open <span class="arrow">↓</span></div>
+      </div>
+    </div>
+
+    <div class="jh-items" aria-label="What's inside">
+      <article class="jh-card" data-i="0">
+        <div class="mono jh-k">(01) Website</div>
+        <div class="jh-ui jh-web">
+          <div class="bar"><i></i><i></i><i></i><span>ridgelineroofing.com</span></div>
+          <div class="pg"><b>Roof leaks fixed.<br>Same week.</b><span class="cta">Get a free quote</span></div>
+        </div>
+      </article>
+      <article class="jh-card" data-i="1">
+        <div class="mono jh-k">(02) Ads &amp; creatives</div>
+        <div class="jh-ui jh-ad">
+          <div class="hd"><i>R</i><span><b>Ridgeline Roofing</b><br>Sponsored</span></div>
+          <div class="img"><span>Storm<br>damage?</span></div>
+          <div class="ft"><span>Free inspection this week</span><em>Learn more</em></div>
+        </div>
+      </article>
+      <article class="jh-card" data-i="2">
+        <div class="mono jh-k">(03) Follow-up</div>
+        <div class="jh-ui jh-sms">
+          <p class="out">Hi Sarah! Thanks for reaching out to Ridgeline. Want to book your free estimate? Reply YES</p>
+          <p class="in">YES please</p>
+          <div class="mono mute">Auto-reply · sent in 8 sec</div>
+        </div>
+      </article>
+      <article class="jh-card" data-i="3">
+        <div class="mono jh-k">(04) Booked</div>
+        <div class="jh-ui jh-cal">
+          <div class="mono mute">New appointment</div>
+          <b>Thu, Mar 12 · 10:30 AM</b>
+          <span>Free roof estimate — Sarah M.</span>
+          <div class="ok mono">● Confirmed · Reminder set</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="jh-end wrap">
+      <p class="mono mute">(What's inside)</p>
+      <p class="jh-end-t">Get found. Get followed up. <span class="serif">Get booked.</span></p>
+      <p class="mono mute">One system · Two founders · Zero hand-offs</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 2. MARQUEE ======================= -->
+<div class="marquee" aria-label="Industries we work with">
+  <div class="marquee-track">
+    <span>Dental</span><span>Home services</span><span>Roofing</span><span>Cafés &amp; restaurants</span><span>Kids &amp; family brands</span><span>Wellness</span><span>Local retail</span><span>E-commerce</span>
+    <span>Dental</span><span>Home services</span><span>Roofing</span><span>Cafés &amp; restaurants</span><span>Kids &amp; family brands</span><span>Wellness</span><span>Local retail</span><span>E-commerce</span>
+  </div>
+</div>
+
+<!-- ======================= 3. PROBLEM ======================= -->
+<section data-dark class="problem dark wrap" id="about">
+  <div class="grid top">
+    <div class="lab mono rv"><b>01</b><span>/ The problem</span></div>
+    <h2 class="h-xl rv">Most small businesses don't have a marketing problem. They have a <span class="serif">disconnected</span> one.</h2>
+    <p class="body lead rv">You've paid for a logo. A website. Maybe some ads. Each piece was made by someone different, and none of them talk to each other. So the ads send people to a page that doesn't convert, the leads that do come in wait hours for a reply, and nobody can tell you what's actually working.</p>
+
+    <figure class="fig">
+      <canvas role="img" aria-label="A jar drawn in lines, coming apart: website, ads, follow-up and brand drift away from each other"></canvas>
+    </figure>
+    <ol class="pains">
+      <li class="rv"><span class="mono mute">(01)</span><q>We're spending on ads, but the phone isn't ringing.</q></li>
+      <li class="rv"><span class="mono mute">(02)</span><q>Our website looks outdated, and we know it.</q></li>
+      <li class="rv"><span class="mono mute">(03)</span><q>Leads come in, and we forget to follow up.</q></li>
+      <li class="rv"><span class="mono mute">(04)</span><q>We have no idea which marketing actually works.</q></li>
+    </ol>
+
+    <div class="close">
+      <p class="h-xl rv">JAR fixes the whole path, <span class="serif">not just one piece of it.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 4. SYSTEM ======================= -->
+<section data-dark class="system dark wrap" id="services">
+  <div class="grid head">
+    <div class="lab mono rv"><b>02</b><span>/ Services</span></div>
+    <h2 class="h-xl rv">One system. Four parts. Built to work together.</h2>
+    <p class="intro lead mute rv">Some agencies stop at the logo. Others only buy ads. We build every step a customer takes, from the first time they see you to the moment they book, so each part makes the next one work harder.</p>
+  </div>
+
+  <div class="acc" data-acc>
+    <!-- 01 -->
+    <div class="acc-item open">
+      <button class="acc-btn" aria-expanded="true">
+        <span class="num mono mute">01</span><span class="ttl">Brand</span><span class="sub">Look like the business you are.</span><span class="pm">+</span>
+      </button>
+      <div class="acc-panel"><div><div class="acc-body">
+        <div class="img"></div>
+        <div class="txt"><h3 class="h-m">Look like the business you are.</h3><p class="mute">People decide whether to trust you in seconds. We build a clear, consistent brand so you look established, sound confident and stand out from the competitor down the street.</p></div>
+        <ul><li>Logo design or refresh</li><li>Color palette and typography</li><li>Brand voice and key messaging</li><li>Social media templates</li><li>Brand guidelines you can hand to anyone</li></ul>
+      </div></div></div>
+    </div>
+    <!-- 02 -->
+    <div class="acc-item">
+      <button class="acc-btn" aria-expanded="false">
+        <span class="num mono mute">02</span><span class="ttl">Website</span><span class="sub">A site built to turn visitors into inquiries.</span><span class="pm">+</span>
+      </button>
+      <div class="acc-panel"><div><div class="acc-body">
+        <div class="img"></div>
+        <div class="txt"><h3 class="h-m">A site built to turn visitors into inquiries.</h3><p class="mute">Your website is your best salesperson, or your biggest leak. We design fast, mobile-first websites and landing pages with one job: get the right people to call, book or buy.</p></div>
+        <ul><li>Conversion-focused landing pages</li><li>Full lead-generation websites</li><li>Mobile-first design and copywriting</li><li>Built to be found on Google and AI search</li><li>Tracking set up from day one</li></ul>
+      </div></div></div>
+    </div>
+    <!-- 03 -->
+    <div class="acc-item">
+      <button class="acc-btn" aria-expanded="false">
+        <span class="num mono mute">03</span><span class="ttl">Paid ads</span><span class="sub">Ads that reach the right people and keep improving.</span><span class="pm">+</span>
+      </button>
+      <div class="acc-panel"><div><div class="acc-body">
+        <div class="img"></div>
+        <div class="txt"><h3 class="h-m">Ads that reach the right people and keep improving.</h3><p class="mute">We plan, create and manage your Meta and Google campaigns. Every month we make fresh ads, test what works, cut what doesn't and put your budget behind the winners.</p></div>
+        <ul><li>Meta Ads (Facebook &amp; Instagram) and Google Ads</li><li>5 new ad creatives every month, per channel</li><li>Audience, keyword and budget strategy</li><li>Pixel, Conversions API and GA4 tracking</li><li>Clear monthly reporting in plain English</li></ul>
+      </div></div></div>
+    </div>
+    <!-- 04 -->
+    <div class="acc-item">
+      <button class="acc-btn" aria-expanded="false">
+        <span class="num mono mute">04</span><span class="ttl">Follow-up</span><span class="sub">Every lead gets an answer in seconds, not days.</span><span class="pm">+</span>
+      </button>
+      <div class="acc-panel"><div><div class="acc-body">
+        <div class="img"></div>
+        <div class="txt"><h3 class="h-m">Every lead gets an answer in seconds, not days.</h3><p class="mute">Most small businesses don't lose customers to competitors. They lose them to a slow reply. We connect your ads and website to a CRM that texts new leads instantly, books appointments, follows up when people go quiet and asks happy customers for reviews, so nothing falls through the cracks.</p></div>
+        <ul><li>Instant lead alerts to your phone</li><li>Automatic text and email replies</li><li>Online booking with reminders</li><li>Missed-call text-back</li><li>Google review requests</li><li>One inbox for texts, emails and DMs</li></ul>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 5. WORK ======================= -->
+<section data-dark class="work grain" id="work" aria-label="Selected work">
+  <div class="work-bg" id="workBg"></div>
+  <div class="work-in wrap">
+    <div class="grid work-head">
+      <div class="lab mono"><b>03</b><span>/ Selected work</span></div>
+      <h2 class="h-m">Work across industries. One way of thinking.<br><span class="mute body-s" style="display:block;margin-top:10px;max-width:46ch">A mix of client projects and concept studies, each showing how one clear idea becomes a complete brand, website and campaign.</span></h2>
+      <a class="all link" href="#work">View all work <span class="arrow">→</span></a>
+    </div>
+    <div></div>
+    <div class="grid work-title">
+      <h3 id="wTitle">Gusin'a</h3>
+      <div class="meta mono">
+        <div><span class="mute">Status</span><span id="wTag" class="tag client">Client project</span></div>
+        <div><span class="mute">Industry</span><span class="v" id="wInd">Handknit kids' clothing</span></div>
+        <div><span class="mute">Scope</span><span class="v" id="wScope">Brand · Ad creative · Meta Ads</span></div>
+      </div>
+    </div>
+    <div>
+      <nav class="strip" id="strip" aria-label="Case studies"></nav>
+      <div class="work-foot" style="margin-top:18px">
+        <p class="work-line" id="wLine">A warm, handmade brand story told through scroll-stopping Meta ads.</p>
+        <div class="prog mono"><span id="wNum">01</span><div class="bar"><i id="wBar"></i></div><span id="wTot">04</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6. WHY ======================= -->
+<section data-dark class="why dark wrap">
+  <div class="grid">
+    <div class="lab mono rv"><b>04</b><span>/ Why JAR</span></div>
+    <h2 class="h-display rv">Small team.<br><span class="m">Senior work.</span><br>No handoffs.</h2>
+  </div>
+  <div class="grid why-list">
+    <div class="why-item rv"><span class="mono mute">(A)</span><h3>You work with the founders.</h3><p>No account managers, no junior team learning on your budget. The people on your strategy call are the people doing the work.</p></div>
+    <div class="why-item rv"><span class="mono mute">(B)</span><h3>One team, one system.</h3><p>Brand, website, ads and follow-up are built by the same two people, so nothing gets lost between agencies.</p></div>
+    <div class="why-item rv"><span class="mono mute">(C)</span><h3>Fresh ads every month.</h3><p>Ads wear out fast. We make new ones every month and put your budget behind what's working.</p></div>
+    <div class="why-item rv"><span class="mono mute">(D)</span><h3>Reports you'll actually read.</h3><p>One clear monthly report: what we spent, what it brought in and what we're doing next. No jargon.</p></div>
+  </div>
+</section>
+
+<!-- ======================= 7. PRICING ======================= -->
+<section class="pricing wrap" id="pricing">
+  <div class="grid head">
+    <div class="lab mono rv"><b>05</b><span>/ Pricing</span></div>
+    <h2 class="h-xl rv">Clear packages. <span class="serif">Honest</span> prices.</h2>
+    <p class="intro lead rv">Start where the pressure is. Every package includes strategy, creative and a follow-up system, so the work doesn't stop at launch. Larger or multi-location projects are quoted separately.</p>
+  </div>
+
+  <div class="grid plans">
+    <!-- Ads Accelerator -->
+    <article class="plan rv">
+      <div class="row"><span class="mono mute">01 / Paid ads</span><span class="tag badge">Live in ~2 weeks</span></div>
+      <h3>Ads<br>Accelerator</h3>
+      <p class="for">For businesses with a website that need more leads from it.</p>
+      <div class="price"><div><div class="mono mute">Setup</div><div class="v">$1,250</div></div><div><div class="mono mute">Monthly</div><div class="v">$1,250<small>/mo</small></div></div></div>
+      <ul><li>One ad channel: Meta or Google</li><li>5 new ad creatives every month</li><li>Landing page audit and conversion fixes</li><li>Lead response system: instant alerts, auto-replies and follow-up</li></ul>
+      <button class="scope-btn" data-scope>See full scope <span>+</span></button>
+      <div class="scope"><div>
+        <h4>Setup — live in about 2 weeks</h4>
+        <ul><li>Ad account audit or setup</li><li>Pixel, Conversions API and GA4 tracking</li><li>Audit of your current website or landing page with conversion fixes</li><li>Campaign strategy: audience, offer, budget</li><li>First 5 ad creatives</li><li>Lead response system in GoHighLevel: instant lead alerts, automatic text and email replies, a 7-day follow-up sequence and a simple lead pipeline</li></ul>
+        <h4>Every month</h4>
+        <ul><li>Campaign management and optimization</li><li>5 new ad creatives (statics, carousels, short video)</li><li>Monthly report and next-month plan</li></ul>
+        <h4>Good to know</h4>
+        <ul><li>3-month minimum, then month-to-month</li><li>Ad spend is paid directly to Meta or Google</li></ul>
+      </div></div>
+      <a href="#contact" class="btn ink" data-pkg="Ads Accelerator">Start with Ads Accelerator <span class="dot"><span class="arrow">→</span></span></a>
+    </article>
+
+    <!-- Launch Engine -->
+    <article class="plan rv">
+      <div class="row"><span class="mono mute">02 / Launch</span><span class="tag badge">Live in ~4–6 weeks</span></div>
+      <h3>Launch<br>Engine</h3>
+      <p class="for">For new or rebranding businesses that need to look credible and start getting inquiries.</p>
+      <div class="price"><div><div class="mono mute">Upfront</div><div class="v">$7,500</div></div><div><div class="mono mute">Monthly</div><div class="v">$1,250<small>/mo</small></div></div></div>
+      <ul><li>Brand essentials</li><li>Conversion landing page</li><li>One ad channel: Meta or Google</li><li>5 new ad creatives every month</li><li>Lead response + online booking</li></ul>
+      <button class="scope-btn" data-scope>See full scope <span>+</span></button>
+      <div class="scope"><div>
+        <h4>Build — about 4–6 weeks</h4>
+        <ul><li>Brand essentials: logo design or refresh, color palette, typography, brand voice, social media templates</li><li>One conversion-focused landing page, designed, written and built</li><li>Ad account setup with Pixel, Conversions API and GA4 tracking</li><li>Campaign strategy and first 5 ad creatives</li><li>Follow-up system in GoHighLevel: instant lead alerts, automatic replies, 7-day follow-up, online booking calendar with reminders, missed-call text-back, website chat and a lead pipeline</li></ul>
+        <h4>Every month</h4>
+        <ul><li>Campaign management and optimization</li><li>5 new ad creatives</li><li>Follow-up system maintenance</li><li>Monthly report and next-month plan</li></ul>
+        <h4>Good to know</h4>
+        <ul><li>3-month minimum on the monthly plan, then month-to-month</li><li>Ad spend is paid directly to Meta or Google</li></ul>
+      </div></div>
+      <a href="#contact" class="btn ink" data-pkg="Launch Engine">Start with Launch Engine <span class="dot"><span class="arrow">→</span></span></a>
+    </article>
+
+    <!-- Growth Engine -->
+    <article class="plan feat rv">
+      <div class="row"><span class="mono mute">03 / Flagship</span><span class="tag badge">Most complete</span></div>
+      <h3>Growth<br>Engine</h3>
+      <p class="for">For established businesses ready to grow with one complete system.</p>
+      <div class="price"><div><div class="mono mute">Upfront</div><div class="v">$12,000</div></div><div><div class="mono mute">Monthly</div><div class="v">$2,250<small>/mo</small></div></div></div>
+      <ul><li>Full brand foundation</li><li>5-page lead-generation website</li><li>Meta and Google Ads</li><li>10 new ad creatives every month</li><li>Full follow-up system with review requests</li></ul>
+      <button class="scope-btn" data-scope>See full scope <span>+</span></button>
+      <div class="scope"><div>
+        <h4>Build — about 6–8 weeks</h4>
+        <ul><li>Full brand foundation: strategy, positioning, logo design or refresh, visual identity, brand voice, messaging guide, social templates and brand guidelines</li><li>5-page lead-generation website, designed, written and built, ready for Google and AI search</li><li>Meta and Google Ads setup with Pixel, Conversions API, GA4 and call tracking</li><li>Campaign strategy and first 10 ad creatives</li><li>Full follow-up system in GoHighLevel: everything in Launch Engine, plus no-show follow-up, Google review requests and a lead pipeline with every stage tracked</li></ul>
+        <h4>Every month</h4>
+        <ul><li>Meta and Google campaign management</li><li>10 new ad creatives (5 per channel)</li><li>Follow-up system management</li><li>Quarterly reactivation campaign to past customers and leads</li><li>Live reporting dashboard and monthly strategy call</li></ul>
+        <h4>Good to know</h4>
+        <ul><li>3-month minimum on the monthly plan, then month-to-month</li><li>Ad spend is paid directly to Meta and Google</li></ul>
+      </div></div>
+      <a href="#contact" class="btn ink" data-pkg="Growth Engine">Start with Growth Engine <span class="dot"><span class="arrow">→</span></span></a>
+    </article>
+  </div>
+
+  <div class="grid fine">
+    <div><b>About ad spend.</b> Your ad budget is paid directly to Meta or Google, never through us. We recommend starting at $1,500/month for Meta and $2,000/month for Google search to get reliable results.</div>
+    <div><b>Timelines</b> start once we have your completed brief and account access.</div>
+    <div><b>Text messaging.</b> US carriers require business text registration (A2P 10DLC), which can take 1–3 weeks. We handle it during onboarding. Messaging usage is billed at cost.</div>
+  </div>
+
+  <div class="notsure rv">
+    <h3 class="h-l">Not sure which one fits?</h3>
+    <p>Book a free 30-minute call. We'll look at where you are, tell you honestly what we'd do first, and recommend a package, or tell you if you don't need us yet.</p>
+    <a href="#contact" class="btn ink">Book a free strategy call <span class="dot"><span class="arrow">→</span></span></a>
+  </div>
+</section>
+
+<!-- ======================= 8. FOUNDING ======================= -->
+<section data-dark class="founding wrap on-dark" aria-label="Founding Client Program">
+  <span class="big" aria-hidden="true">30%</span>
+  <div class="grid">
+    <div class="lab mono rv"><b>✳</b><span>Founding Client Program · Limited spots</span></div>
+    <h2 class="h-xl rv">Be one of our first case studies.</h2>
+    <p class="lead rv">We're taking on a small number of founding clients at 30% off setup. In return, once we've delivered results, we'll ask for a case study and an honest review.</p>
+    <div class="act rv"><a href="#contact" class="btn" data-pkg="Founding Client Program">Apply for a founding spot <span class="dot"><span class="arrow">→</span></span></a></div>
+  </div>
+</section>
+
+<!-- ======================= 9. PROCESS ======================= -->
+<section data-dark class="process dark wrap" id="process">
+  <div class="grid">
+    <div class="lab mono rv"><b>06</b><span>/ Process</span></div>
+    <h2 class="h-xl rv">From first call to first lead in <span class="serif">four</span> steps.</h2>
+  </div>
+  <ol class="steps">
+    <li class="step rv"><span class="n">01</span><span class="mono mute">30 minutes, free</span><h3>Strategy call</h3><p>We learn about your business, your customers and what's not working. You'll leave with honest advice, whether or not you work with us.</p></li>
+    <li class="step rv"><span class="n">02</span><span class="mono mute">Within 2 business days</span><h3>Plan &amp; proposal</h3><p>You get a clear plan: what we'll build, the timeline and the price. No surprises later.</p></li>
+    <li class="step rv"><span class="n">03</span><span class="mono mute">2–8 weeks, by package</span><h3>Onboarding &amp; build</h3><p>You fill out one short brief and grant access with our step-by-step guides. We build your brand, website, ads and follow-up system while keeping you updated every week.</p></li>
+    <li class="step rv"><span class="n">04</span><span class="mono mute">Every month</span><h3>Launch &amp; improve</h3><p>We go live, watch the numbers and keep improving: new ads, better targeting, sharper follow-up. You get a clear report every month.</p></li>
+  </ol>
+</section>
+
+<!-- ======================= 10. FOUNDERS ======================= -->
+<section data-dark class="founders dark wrap" aria-label="Founders">
+  <div class="grid">
+    <div class="lab mono rv"><b>07</b><span>/ About JAR</span></div>
+    <figure class="f-a">
+      <div class="f-pic"><img class="photo mask-img" src="img/anna.jpg" width="1201" height="1600" loading="lazy" alt="Anna, co-founder of JAR"><span class="haze" aria-hidden="true"></span></div>
+      <figcaption class="f-cap mono mute"><b>Anna</b><span>Co-founder, Brand &amp; Web Design</span></figcaption>
+    </figure>
+    <h2 class="h-display">Two founders.<br>No handoffs.</h2>
+    <div class="f-text rv">
+      <p class="lead">JAR is Anna and John. Anna leads brand and web design. John runs ads, tracking and automation.</p>
+      <p class="mute">We started JAR because we kept seeing the same thing: small businesses paying four different people for a logo, a website, ads and a CRM, and none of it working together. So we built one team that does all of it, and stays small on purpose, so every client works with us directly.</p>
+    </div>
+    <figure class="f-b">
+      <div class="f-pic"><img class="photo mask-img" src="img/john.jpg" width="1199" height="1600" loading="lazy" alt="John, co-founder of JAR"><span class="haze" aria-hidden="true"></span></div>
+      <figcaption class="f-cap mono mute"><b>John</b><span>Co-founder, Ads &amp; Growth Systems</span></figcaption>
+    </figure>
+    <p class="f-quote serif rv">Strategy first.<br>Creativity always.</p>
+  </div>
+</section>
+
+<!-- ======================= 11. FAQ ======================= -->
+<section class="faq wrap" id="faq">
+  <div class="grid">
+    <aside>
+      <div class="lab mono"><b>08</b><span>/ FAQ</span></div>
+      <h2 class="h-xl">Questions, <span class="serif">answered.</span></h2>
+      <p class="mute body-s">Still curious? <a class="link" href="#contact">Ask us directly <span class="arrow">→</span></a></p>
+    </aside>
+    <div class="faq-list" data-faq>
+      <div class="q"><button aria-expanded="false">Who do you work with?<i>+</i></button><div class="a"><div><p>Small and growing businesses in the US, especially local service businesses like dental clinics, home services, wellness, cafés and retail, plus product brands selling online. If you sell to people who need to find and trust you, we can help.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Do I need a website before working with you?<i>+</i></button><div class="a"><div><p>No. Launch Engine and Growth Engine include a new landing page or website. Ads Accelerator works best if you already have one; we'll audit it and fix what's hurting conversions.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">How much should I spend on ads?<i>+</i></button><div class="a"><div><p>We recommend starting at $1,500/month for Meta and $2,000/month for Google search. Your ad budget is paid directly to the platforms, never through us, and we'll suggest the right amount on our call.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">How soon will I see results?<i>+</i></button><div class="a"><div><p>Ads usually start bringing in leads within the first few weeks. The first 60–90 days are about testing and learning what works for your business, and that's when results really start to build. We won't promise overnight miracles.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Do you guarantee results?<i>+</i></button><div class="a"><div><p>No honest agency can guarantee a specific number of leads or sales. What we guarantee is the work: what's in your package, delivered on time, with clear reporting so you always know where your money goes.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">How long is the contract?<i>+</i></button><div class="a"><div><p>Monthly plans have a 3-month minimum, because ads need time to learn. After that, it's month-to-month. You can cancel with 30 days' notice.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Who owns the accounts, website and designs?<i>+</i></button><div class="a"><div><p>You do. Your ad accounts, website, domain, brand files and customer data belong to your business. If we ever part ways, you keep everything.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">I already use a CRM. Do I have to switch?<i>+</i></button><div class="a"><div><p>Not necessarily. Our follow-up system runs on GoHighLevel, and we can often connect it to tools you already use. We'll look at your setup on the strategy call.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">What do you need from me?<i>+</i></button><div class="a"><div><p>A 30-minute call, one short brief and access to a few accounts. We'll send step-by-step guides for everything. After that, about 30 minutes a week to review and approve work, and someone on your team to answer the leads we send you.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Why do you show concept studies?<i>+</i></button><div class="a"><div><p>We're a new studio, and we'd rather show you honest concepts than borrowed logos. Each concept study shows how we think and what we'd build. Client projects are labeled separately.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 12. CONTACT ======================= -->
+<section data-dark class="contact dark wrap" id="contact">
+  <div class="grid">
+    <div class="lab mono rv"><b>09</b><span>/ Let's talk</span></div>
+    <h2 class="h-display rv">Ready to turn more attention into <span class="serif">customers?</span></h2>
+    <p class="intro lead mute rv">Tell us a little about your business. Pick a time for a free 30-minute strategy call right after, and you'll hear from a founder, not a sales rep.</p>
+    <div class="c-direct rv">
+      <div><span class="mono mute">Email</span><a href="mailto:contact@jar.marketing">contact@jar.marketing</a></div>
+      <div><span class="mono mute">Phone</span><a href="tel:+13025425111">(302) 542-5111</a></div>
+      <div><span class="mono mute">Instagram</span><a href="https://www.instagram.com/we.are.jar" target="_blank" rel="noopener">@we.are.jar</a></div>
+    </div>
+
+    <form id="leadForm" novalidate>
+      <div class="fld"><label for="f-name">Full name *</label><input id="f-name" name="name" required placeholder="Jane Smith" autocomplete="name"></div>
+      <div class="fld half"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" required placeholder="jane@yourbusiness.com" autocomplete="email"></div>
+      <div class="fld half"><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" required placeholder="(555) 123-4567" autocomplete="tel"></div>
+      <div class="fld half"><label for="f-biz">Business name *</label><input id="f-biz" name="business" required placeholder="Smith Family Dental" autocomplete="organization"></div>
+      <div class="fld half"><label for="f-site">Website or Instagram</label><input id="f-site" name="website" placeholder="yourbusiness.com or @yourbusiness"></div>
+      <div class="fld half"><label for="f-pkg">What are you interested in? *</label>
+        <select id="f-pkg" name="package" required><option value="">Choose one</option><option>Ads Accelerator</option><option>Launch Engine</option><option>Growth Engine</option><option>Founding Client Program</option><option>Not sure yet, help me choose</option></select></div>
+      <div class="fld half"><label for="f-budget">Monthly ad budget *</label>
+        <select id="f-budget" name="budget" required><option value="">Choose a range</option><option>Not advertising yet</option><option>Under $1,500</option><option>$1,500–$3,000</option><option>$3,000–$5,000</option><option>$5,000+</option><option>Not sure</option></select></div>
+      <div class="fld"><label for="f-msg">Anything we should know?</label><textarea id="f-msg" name="message" rows="3" placeholder="What's working, what's not, and what success looks like to you."></textarea></div>
+      <label class="consent"><input type="checkbox" name="sms_consent"> <span>I agree to receive text messages from JAR about my inquiry. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms</a>.</span></label>
+      <div class="form-foot">
+        <small class="consent-note">By submitting, you agree to our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. We'll never share your information.</small>
+        <button type="submit" class="btn">Send &amp; pick a time <span class="dot"><span class="arrow">→</span></span></button>
+      </div>
+      <div class="form-ok" id="formOk" role="status">Prototype: in the live site this sends your details to GoHighLevel and opens the booking calendar on /book.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ======================= 13. FOOTER ======================= -->
+<footer data-dark class="wrap">
+  <div class="grid f-top">
+    <div class="f-brand">
+      <a href="#top" class="logo">jar<i>.</i></a>
+      <span class="mono mute">join. amplify. reach.</span>
+      <p class="mute body-s" style="max-width:34ch">Brand, website, ads and follow-up for small businesses, built as one connected system.</p>
+    </div>
+    <nav class="f-col f-ex"><span class="mono mute">Explore</span><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Book a call</a></nav>
+    <div class="f-col f-ct"><span class="mono mute">Contact</span><a href="mailto:contact@jar.marketing">contact@jar.marketing</a><a href="tel:+13025425111">(302) 542-5111</a><a href="https://www.instagram.com/we.are.jar" target="_blank" rel="noopener">Instagram</a></div>
+    <nav class="f-col f-lg"><span class="mono mute">Legal</span><a href="privacy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="terms.html">Terms of Use</a><a href="accessibility.html">Accessibility</a><a href="#" data-cookie-settings>Cookie Settings</a></nav>
+  </div>
+  <div class="f-bar mono mute"><span>© <span id="yr">2026</span> JAR. All rights reserved.</span><span>Strategy first. Creativity always.</span><a href="#top">Back to top ↑</a></div>
+  <div class="f-mark grain" aria-hidden="true">
+    <span class="logo">jar<i>.</i></span>
+  </div>
+</footer>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollSmoother.min.js"></script>
+<script>
+/* ---------- GSAP ScrollSmoother: eased scrolling for the whole page ----------
+   Skipped for reduced motion or if GSAP fails to load; the page then scrolls natively with CSS sticky. */
+window.SM=(()=>{
+  if(!window.gsap||!window.ScrollSmoother||matchMedia('(prefers-reduced-motion: reduce)').matches)return null;
+  gsap.registerPlugin(ScrollTrigger,ScrollSmoother);
+  document.documentElement.classList.add('smooth');
+  const sm=ScrollSmoother.create({wrapper:'#smooth-wrapper',content:'#smooth-content',smooth:1.15,effects:true,smoothTouch:.1});
+  /* sticky does not work inside the smoothed content, so the same parts are pinned with ScrollTrigger */
+  const stage=document.querySelector('.jh-sticky');
+  if(stage)ScrollTrigger.create({trigger:stage.parentElement,start:'top top',end:'bottom bottom',pin:stage,pinSpacing:false});
+  gsap.matchMedia().add('(min-width:721px)',()=>{
+    [['.problem .fig',90],['.faq aside',96]].forEach(([sel,top])=>{
+      const el=document.querySelector(sel);if(!el)return;
+      ScrollTrigger.create({trigger:el,start:`top ${top}px`,endTrigger:el.parentElement,end:()=>`bottom ${top+el.offsetHeight}px`,pin:true,pinSpacing:false});
+    });
+  });
+  /* arriving with #work (or back from a case): land on that section once the layout has settled */
+  addEventListener('load',()=>{ScrollTrigger.refresh();
+    let h=location.hash;try{const r=sessionStorage.getItem('jar-return');if(r){h=h||r;sessionStorage.removeItem('jar-return')}}catch(_){}
+    const t=h&&h.length>1&&document.querySelector(h);if(t)requestAnimationFrame(()=>sm.scrollTo(t,false,'top top'))});
+  if(document.fonts)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+  return sm;
+})();
+</script>
+
+<script>
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;(t._reveal||t).classList.add('in');io.unobserve(t)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv,.line-mask').forEach(el=>io.observe(el));
+/* clipped images report zero visible area, so watch their parent */
+document.querySelectorAll('.mask-img').forEach(el=>{const p=el.parentElement;p._reveal=el;io.observe(p)});
+document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(sib.indexOf(el)%4)*90+'ms'});
+document.querySelectorAll('.hero .line-mask').forEach((l,i)=>{l.firstElementChild.style.transitionDelay=(200+i*120)+'ms';requestAnimationFrame(()=>l.classList.add('in'))});
+
+/* ---------- nav theme follows the section under it ---------- */
+const nav=document.querySelector('.nav'),lights=[...document.querySelectorAll('main > section:not([data-dark])')],heroEl=document.getElementById('hero');
+const footEl=document.querySelector('footer'),islandEl=document.querySelector('.island');
+/* dark by default (most of the page is dark), light only over a light section, so gaps never flash white */
+function navTheme(){const y=36;nav.classList.toggle('on-dark',!lights.some(d=>{const r=d.getBoundingClientRect();return r.top<=y&&r.bottom>=y}));
+  /* no bar over the hero: the jar keeps the whole screen until the page moves on */
+  nav.classList.toggle('clear',heroEl&&heroEl.getBoundingClientRect().bottom>innerHeight*.1);
+  const away=footEl.getBoundingClientRect().top<nav.offsetHeight+40&&!document.getElementById('menuToggle')?.getAttribute('aria-expanded')?.startsWith('t');
+  nav.classList.toggle('away',away);islandEl&&islandEl.classList.toggle('away',away)}
+addEventListener('scroll',navTheme,{passive:true});navTheme();
+if(window.SM)gsap.ticker.add(navTheme);
+
+/* ---------- parallax ---------- */
+const par=[...document.querySelectorAll('[data-parallax]')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){addEventListener('scroll',()=>{const y=scrollY;par.forEach(p=>p.style.transform=`translate3d(0,${y*p.dataset.parallax}px,0)`)},{passive:true})}
+
+/* ---------- links to the top: the logo and "Back to top" always go back to the very start ---------- */
+const toTop=()=>{if(window.SM)SM.scrollTo(0,true);else scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',location.pathname+location.search)};
+document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toTop()}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute('href');if(h==='#'||h==='#top')return;a.addEventListener('click',e=>{const t=document.querySelector(h);if(!t||!window.SM)return;e.preventDefault();SM.scrollTo(t,true,'top top');history.replaceState(null,'',h)})});
+
+document.querySelectorAll('a[aria-disabled="true"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+
+/* ---------- mobile menu: island stretches open, panel drops, links stagger in; each part eases out on its own curve ---------- */
+(()=>{
+  const btn=document.getElementById('menuToggle');if(!btn||!window.gsap)return;
+  const island=document.querySelector('.island'),overlay=document.getElementById('menu-overlay');
+  const items=[...overlay.querySelectorAll('.menu-link,.menu-link-cta')];
+    let open=false,tl;
+  function build(){
+    tl&&tl.revert();
+    tl=gsap.timeline({paused:true})
+      .set(overlay,{pointerEvents:'auto'})
+      .to('.bar-mid',{opacity:0,duration:.15},0)
+      .to('.bar-top',{attr:{x1:3,y1:3,x2:13,y2:13},duration:.22,ease:'power2.out'},0)
+      .to('.bar-bot',{attr:{x1:13,y1:3,x2:3,y2:13},duration:.22,ease:'power2.out'},0)
+      .to('.menu-backdrop',{opacity:1,duration:.22,ease:'power1.out'},0)
+      .from('.menu-panel',{autoAlpha:0,y:-8,duration:.25,ease:'power2.out'},0);
+  }
+  build();
+  addEventListener('resize',()=>{if(!open)build()});
+  function toggle(){
+    open=!open;
+    btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+    items.forEach(l=>l.setAttribute('tabindex',open?'0':'-1'));
+    if(window.SM)SM.paused(open);else document.documentElement.style.overflow=open?'hidden':'';
+    if(open){tl.eventCallback('onReverseComplete',null);tl.timeScale(1).play();setTimeout(()=>items[0].focus({preventScroll:true}),250)}
+    else{tl.eventCallback('onReverseComplete',()=>gsap.set(overlay,{pointerEvents:'none'}));tl.timeScale(1.5).reverse()}
+  }
+  btn.addEventListener('click',toggle);
+  overlay.querySelector('.menu-backdrop').addEventListener('click',()=>{if(open)toggle()});
+  /* a link closes the menu first, then the page glides to the section (the in-page link handler does the scrolling) */
+  items.forEach(a=>a.addEventListener('click',()=>{if(open)toggle()},{capture:true}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){toggle();btn.focus()}});
+  document.addEventListener('keydown',e=>{
+    if(!open||e.key!=='Tab')return;
+    const f=[...items,btn],first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  });
+})();
+
+/* ---------- services accordion ---------- */
+document.querySelectorAll('[data-acc] .acc-btn').forEach(b=>b.addEventListener('click',()=>{
+  const item=b.parentElement,open=item.classList.contains('open');
+  item.parentElement.querySelectorAll('.acc-item').forEach(i=>{i.classList.remove('open');i.querySelector('.acc-btn').setAttribute('aria-expanded','false')});
+  if(!open){item.classList.add('open');b.setAttribute('aria-expanded','true')}
+}));
+
+/* ---------- FAQ ---------- */
+document.querySelectorAll('[data-faq] button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement;q.classList.toggle('open');b.setAttribute('aria-expanded',q.classList.contains('open'))}));
+
+/* ---------- pricing scope ---------- */
+document.querySelectorAll('[data-scope]').forEach(b=>b.addEventListener('click',()=>{const s=b.nextElementSibling;s.classList.toggle('open');b.firstChild.textContent=s.classList.contains('open')?'Hide full scope ':'See full scope ';b.lastElementChild.textContent=s.classList.contains('open')?'−':'+'}));
+
+/* ---------- prefill package from CTA ---------- */
+document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-pkg').value=a.dataset.pkg}));
+
+/* ---------- work filmstrip ---------- */
+const U=id=>`https://images.unsplash.com/photo-${id}?w=2000&q=80&auto=format&fit=crop`;
+const projects=[
+  {slug:'gusina',t:"Gusin'a",tag:'Client project',client:true,ind:"Handknit kids' clothing",scope:'Brand · Ad creative · Meta Ads',line:'A warm, handmade brand story told through scroll-stopping Meta ads.',img:'1638081630277-bfe0ceef6601'},
+  {slug:'haven-dental',t:'Haven Dental',tag:'Concept study',ind:'Dental',scope:'Brand · Website · Follow-up',line:'A calm, modern brand and a website that makes booking the first visit easy.',img:'1704455306251-b4634215d98f'},
+  {slug:'ridgeline',t:'Ridgeline',tag:'Concept study',ind:'Roofing · Home services',scope:'Brand · Website · Google Ads · Follow-up',line:'A trustworthy local brand and a lead system that answers every call.',img:'1632759145351-1d592919f522'},
+  {slug:'corner-cafe',t:'Corner Café',tag:'Concept study',ind:'Food & hospitality',scope:'Brand · Social · Website',line:"From forgettable to the neighborhood's favorite: a full café rebrand.",img:'1637514531876-d9ea3d4b72f7'}
+];
+const bg=document.getElementById('workBg'),strip=document.getElementById('strip');
+projects.forEach((p,i)=>{
+  const im=new Image();im.src=U(p.img);im.className='photo';im.alt='';bg.appendChild(im);
+  const b=document.createElement('a');b.className='th';b.href=`case.html?p=${p.slug}`;
+  b.setAttribute('aria-label',`${p.t} case study`);
+  b.innerHTML=`<img class="photo" src="${U(p.img).replace('w=2000','w=600')}" alt=""><span>${String(i+1).padStart(2,'0')} — ${p.t}</span>`;
+  /* hover previews the project; click colours the thumbnail and opens its case study */
+  b.addEventListener('mouseenter',()=>{hovering=true;show(i)});
+  b.addEventListener('focus',()=>show(i));
+  b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();expand(b,p)});
+  strip.appendChild(b);
+});
+let cur=0,timer,hovering=false;
+/* click: the card grows to fill the screen, turning to colour on the way, and the case page starts from that same picture */
+function expand(b,p){
+  const r=b.getBoundingClientRect(),go=()=>{try{sessionStorage.setItem('jar-expand',p.slug);sessionStorage.setItem('jar-return','#work');sessionStorage.setItem('jar-work',p.slug)}catch(_){}location.href=b.href};
+  if(reduce){go();return}
+  clearInterval(timer);
+  const el=document.createElement('div');el.className='th-expand';
+  el.innerHTML=`<img src="${U(p.img)}" alt="">`;
+  Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  document.body.appendChild(el);
+  el.getBoundingClientRect();
+  requestAnimationFrame(()=>{el.classList.add('go');Object.assign(el.style,{left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px'})});
+  setTimeout(go,720);
+}
+/* coming back with the browser's back button: clear the grown card */
+addEventListener('pageshow',()=>document.querySelectorAll('.th-expand').forEach(x=>x.remove()));
+strip.addEventListener('mouseleave',()=>{hovering=false;show(cur)});
+function show(i){
+  cur=i;const p=projects[i];
+  bg.querySelectorAll('img').forEach((im,j)=>im.classList.toggle('on',j===i));
+  strip.querySelectorAll('.th').forEach((b,j)=>{b.classList.toggle('on',j===i);if(j===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+  const T=document.getElementById('wTitle');T.style.opacity=0;
+  setTimeout(()=>{T.textContent=p.t;T.style.opacity=1},250);
+  const tag=document.getElementById('wTag');tag.textContent=p.tag;tag.classList.toggle('client',!!p.client);
+  document.getElementById('wInd').textContent=p.ind;
+  document.getElementById('wScope').textContent=p.scope;
+  document.getElementById('wLine').textContent=p.line;
+  document.getElementById('wNum').textContent=String(i+1).padStart(2,'0');
+  document.getElementById('wTot').textContent=String(projects.length).padStart(2,'0');
+  const bar=document.getElementById('wBar');bar.style.width=(100/projects.length)+'%';bar.style.left=(i*100/projects.length)+'%';
+  clearInterval(timer);if(!reduce&&!hovering)timer=setInterval(()=>show((cur+1)%projects.length),6500);
+}
+/* back from a case: open on the project you were looking at */
+{let k=0;try{const s=sessionStorage.getItem('jar-work');if(s)k=Math.max(0,projects.findIndex(x=>x.slug===s))}catch(_){}show(k)}
+addEventListener('pageshow',e=>{if(!e.persisted)return;try{const s=sessionStorage.getItem('jar-work'),k=projects.findIndex(x=>x.slug===s);if(k>=0)show(k)}catch(_){}});
+
+/* ---------- form (prototype) ---------- */
+document.getElementById('leadForm').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;let ok=true;
+  f.querySelectorAll('[required]').forEach(x=>{const bad=!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value));x.closest('.fld').style.borderColor=bad?'#ff8f8f':'';if(bad)ok=false});
+  if(ok)document.getElementById('formOk').style.display='block';
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+<script>
+/* ---------- line art: the whole site is drawn in thin white lines ---------- */
+const LA=(()=>{
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-Math.pow(1-t,3),easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,seg=(p,a,b)=>clamp((p-a)/(b-a));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BLUE=getComputedStyle(document.documentElement).getPropertyValue('--accent-lite').trim()||'#7F96FF';
+/* jar geometry, in px of the original jar photo (2000x1119), so the proportions are the real jar's */
+const IW=2000,IH=1119,JX=999,BR=417,LR=376,ERY=24;
+const SIDE=[[1112,708],[1100,708],[1075,626],[1050,601],[1025,590],[1000,584],[640,581],[275,582],[250,592],[225,633],[212,655],[200,655],[175,639],[160,618]];
+const LIDP=[[160,618],[150,618],[125,631],[100,625],[50,627],[30,640],[18,668]];
+const left=SIDE.map(([y,x])=>[x,y]),right=left.map(([x,y])=>[2*JX-x,y]);
+const lidL=LIDP.map(([y,x])=>[x,y]),lidR=lidL.map(([x,y])=>[2*JX-x,y]);
+const RING_TXT='BRAND · WEBSITE · ADS · FOLLOW-UP · BOOKED · ';
+
+function poly(c,pts,frac,alpha,w){
+  if(frac<=0||alpha<=0)return;const n=pts.length-1,end=n*Math.min(1,frac),k=Math.floor(end);
+  c.globalAlpha=Math.min(1,alpha);c.lineWidth=w;c.beginPath();c.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<=k;i++)c.lineTo(pts[i][0],pts[i][1]);
+  const f=end-k;if(f>0&&k<n){const a=pts[k],b=pts[k+1];c.lineTo(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f)}
+  c.stroke();
+}
+function ell(c,y,r,ry,frac,alpha,w){
+  const fr=[],bk=[];
+  for(let i=0;i<=48;i++){const a=Math.PI*i/48;fr.push([JX-r*Math.cos(a),y+ry*Math.sin(a)]);bk.push([JX-r*Math.cos(a),y-ry*Math.sin(a)])}
+  poly(c,fr,frac,alpha,w);poly(c,bk,frac,alpha*.35,w);
+}
+/* one piece of the jar, optionally knocked out of place (used by the Problem section) */
+function piece(c,o,name,cx,cy,fn){
+  const f=o.frag?o.frag(name):null;
+  if(f&&f.a<=0)return;
+  c.save();
+  if(f){c.translate(cx+f.dx,cy+f.dy);c.rotate(f.r);c.translate(-cx,-cy);c.globalAlpha=f.a}
+  fn(f?f.a:1);c.restore();
+}
+/* draw the jar. o: {dpr,S,ox,oy,t,rot,d,lid,mouth,ring,ringR,frag,alpha} ; screen = o + img*S */
+function jar(c,o){
+  const S=o.S,A=o.alpha??1,d=o.d??1,D=(a,b)=>easeIO(seg(d,a,b)),w=px=>px/S;
+  c.setTransform(o.dpr*S,0,0,o.dpr*S,o.dpr*o.ox,o.dpr*o.oy);
+  c.strokeStyle='#fff';c.lineCap='round';c.lineJoin='round';
+  piece(c,o,'L',600,650,a=>poly(c,left,D(0,.45),A*a,w(1.5)));
+  piece(c,o,'R',1400,650,a=>poly(c,right,D(0,.45),A*a,w(1.5)));
+  piece(c,o,'base',JX,1088,a=>ell(c,1088,BR-20,ERY,D(.15,.4),A*.8*a,w(1.2)));
+  piece(c,o,'shoulder',JX,270,a=>ell(c,270,BR,ERY,D(.3,.55),A*.6*a,w(1.2)));
+  piece(c,o,'top',JX,365,a=>ell(c,365,BR+2,ERY,D(.35,.6),A*.9*a,w(1.2)));
+  piece(c,o,'bot',JX,980,a=>ell(c,980,BR+2,ERY,D(.35,.6),A*.9*a,w(1.2)));
+  /* open mouth, once the lid is off */
+  if(o.mouth>0)ell(c,174,352,20,1,A*o.mouth,w(1.4));
+  /* lid: its own transform so it can unscrew and fly off */
+  const L=o.lid||{dx:0,dy:0,r:0,a:1};
+  if(L.a>0)piece(c,o,'lid',JX,90,a=>{
+    c.save();c.translate(JX+L.dx,160+L.dy);c.rotate(L.r);c.translate(-JX,-160);
+    const al=A*a*L.a;
+    poly(c,lidL,D(.35,.55),al,w(1.5));poly(c,lidR,D(.35,.55),al,w(1.5));
+    ell(c,18,LR-40,ERY*.8,D(.5,.7),al,w(1.2));
+    [55,85,115,145].forEach((y,i)=>ell(c,y,LR+2,ERY,D(.5+i*.04,.7+i*.04),al*.55,w(1)));
+    c.restore();
+  });
+  /* slowly turning meridians: the jar reads as a 3D wireframe */
+  const mer=D(.45,.8);
+  if(mer>0)piece(c,o,'mer',JX,640,a=>{for(let i=0;i<14;i++){
+    const ph=i/14*Math.PI*2+o.rot,s=Math.sin(ph),cs=Math.cos(ph),x=JX+BR*s,yo=ERY*cs;
+    poly(c,[[x,275+yo],[x,1005+yo]],mer,A*a*(cs>0?.12+.22*cs:.06),w(1));
+  }});
+  /* the label: a ring of words turning around the jar */
+  /* the ring writes itself in once, letter by letter in reading order; after that it only fades as a whole */
+  const ringIn=o.ring?D(.55,1):0,ringA=o.ring||0;
+  if(ringIn>0&&ringA>0){
+    const txt=RING_TXT.repeat(2),n=txt.length,R=o.ringR||560,fs=Math.max(9,30*S);
+    c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font=`500 ${fs}px "Geist Mono", monospace`;
+    for(let i=0;i<n;i++){
+      const ch=txt[i];if(ch===' ')continue;
+      const a=(i/n)*Math.PI*2-o.rot*.5,s=Math.sin(a),cs=Math.cos(a);
+      const x=o.ox+(JX+R*s)*S,y=o.oy+(690+70*cs)*S;
+      if(i/n>ringIn)continue;
+      c.globalAlpha=A*ringA*(cs>0?.3+.7*cs:.07);
+      c.setTransform(o.dpr*Math.max(.12,Math.abs(cs)),0,0,o.dpr,x*o.dpr,y*o.dpr);
+      c.fillText(ch,0,0);
+    }
+  }
+  c.globalAlpha=1;
+}
+/* a canvas that keeps its backing store matched to its CSS size */
+function fit(cv){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio,2),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return{w:r.width,h:r.height,dpr}}
+function onScreen(el){const r=el.getBoundingClientRect();return r.bottom>-50&&r.top<innerHeight+50}
+return{clamp,lerp,ease,easeIO,seg,reduce,BLUE,IW,IH,JX,jar,fit,onScreen,poly};
+})();
+
+/* ---------- pricing cards: line glyphs, pointer light, prices count up ---------- */
+(()=>{
+const plans=[...document.querySelectorAll('.plan')];if(!plans.length)return;
+const G=[
+ /* ads: a field of reach, one result picked out */
+ '<circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="44" cy="12" r="3"/><circle cx="12" cy="28" r="3"/><circle cx="28" cy="28" r="3"/><circle cx="12" cy="44" r="3"/><circle cx="28" cy="44" r="3"/><circle cx="44" cy="44" r="3"/><circle class="acc" cx="44" cy="28" r="4"/>',
+ /* launch: a brand mark inside a page */
+ '<rect x="4" y="6" width="48" height="44" rx="3"/><path d="M4 15h48"/><circle cx="20" cy="32" r="8"/><path d="M33 28h12M33 36h8"/><circle class="acc" cx="9" cy="10.5" r="1.4"/>',
+ /* growth: the whole jar */
+ '<path d="M17 14v-6h22v6"/><path d="M17 14c-4 2-7 4-7 9v23c0 3 2 5 5 5h26c3 0 5-2 5-5V23c0-5-3-7-7-9z"/><path d="M10 26h36M10 42h36"/><circle class="acc" cx="28" cy="34" r="2.6"/>'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+plans.forEach((p,i)=>{
+  p.insertAdjacentHTML('afterbegin',`<svg class="glyph" viewBox="0 0 56 56" aria-hidden="true">${G[i%3]}</svg>`);
+  p.querySelectorAll('.glyph *').forEach(e=>{const l=Math.ceil(e.getTotalLength?e.getTotalLength():200);e.style.setProperty('--len',l)});
+  /* redraw the glyph on hover */
+  p.addEventListener('pointerenter',()=>{if(reduce)return;p.classList.remove('drawn');void p.offsetWidth;requestAnimationFrame(()=>p.classList.add('drawn'))});
+});
+/* line the cards up: same height for the description and the list, so every "See full scope" sits on one line */
+const parts=['.for','ul:not(.scope ul)'];
+function align(){parts.forEach(sel=>{const els=plans.map(p=>p.querySelector(':scope > '+sel)).filter(Boolean);els.forEach(e=>e.style.minHeight='');
+  if(innerWidth<=1024)return;const m=Math.max(...els.map(e=>e.offsetHeight));els.forEach(e=>e.style.minHeight=m+'px')})}
+addEventListener('resize',align);document.fonts.ready.then(align);align();
+/* prices count up once, when the cards come into view */
+const count=el=>{const txt=el.firstChild;if(!txt||txt.nodeType!==3)return;const to=+txt.textContent.replace(/[^\d]/g,'');if(!to||reduce)return;
+  const t0=performance.now(),d=1100;(function f(now){const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);txt.textContent='$'+(Math.round(to*e/50)*50).toLocaleString('en-US');if(k<1)requestAnimationFrame(f);else txt.textContent='$'+to.toLocaleString('en-US')})(t0)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const p=e.target;io.unobserve(p);
+  setTimeout(()=>{p.classList.add('drawn');p.querySelectorAll('.price .v').forEach(count)},plans.indexOf(p)*140)}),{threshold:.35});
+plans.forEach(p=>io.observe(p));
+})();
+
+/* ---------- footer: a ring of words orbits the big wordmark, passing behind and in front ---------- */
+(()=>{
+const m=document.querySelector('.f-mark');if(!m)return;
+const back=document.createElement('canvas'),front=document.createElement('canvas');
+back.className='fm-ring fm-back';front.className='fm-ring fm-front';back.setAttribute('aria-hidden','true');front.setAttribute('aria-hidden','true');
+m.prepend(back);m.append(front);
+const T='JOIN. AMPLIFY. REACH. · STRATEGY FIRST. CREATIVITY ALWAYS. · ';
+const css=getComputedStyle(document.documentElement),PAPER=css.getPropertyValue('--paper').trim()||'#F6F5F1',BLUE=css.getPropertyValue('--accent-lite').trim()||'#7F96FF';
+function draw(cv,isFront,t){
+  const {w,h,dpr}=LA.fit(cv),c=cv.getContext('2d');
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+  const cx=w/2,cy=h*.58,rx=w*.47,ry=Math.max(18,h*.17),tilt=-.045;
+  c.translate(cx,cy);c.rotate(tilt);
+  /* the orbit line: back half faint, front half brighter */
+  c.strokeStyle=PAPER;c.lineWidth=1;c.globalAlpha=isFront?.45:.18;
+  c.beginPath();c.ellipse(0,0,rx,ry,0,isFront?0:Math.PI,isFront?Math.PI:Math.PI*2);c.stroke();
+  /* words travel slowly along it */
+  const txt=T.repeat(3),n=txt.length,rot=LA.reduce?0:t*.035,fs=Math.max(10,Math.min(13,w*.009));
+  c.font=`500 ${fs}px "Geist Mono", monospace`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=PAPER;
+  for(let i=0;i<n;i++){
+    const ch=txt[i];if(ch===' ')continue;
+    const a=i/n*Math.PI*2+rot,s=Math.sin(a),co=Math.cos(a);
+    if(isFront?co<0:co>=0)continue;
+    c.save();c.translate(rx*s,ry*co);c.scale(Math.max(.15,Math.abs(co)),1);
+    c.globalAlpha=isFront?.55+.45*co:.25;c.fillText(ch,0,-7);c.restore();
+  }
+  /* one small periwinkle point riding the orbit */
+  const b=rot*2.2+1.2,bs=Math.sin(b),bc=Math.cos(b);
+  if(isFront?bc>=0:bc<0){c.globalAlpha=isFront?1:.4;c.fillStyle=BLUE;c.beginPath();c.arc(rx*bs,ry*bc,3,0,6.29);c.fill()}
+  c.globalAlpha=1;
+}
+function frame(now){requestAnimationFrame(frame);if(!LA.onScreen(m))return;const t=now/1000;draw(back,0,t);draw(front,1,t)}
+requestAnimationFrame(frame);
+})();
+
+/* ---------- 1. hero: the line jar turns, opens, and lets the cards out ---------- */
+(()=>{
+const hero=document.querySelector('.jar-hero');if(!hero)return;
+const {clamp,lerp,ease,easeIO,seg,reduce,IW,IH}=LA;
+const stage=hero.querySelector('.jh-sticky'),cv=hero.querySelector('.jh-canvas'),ctx=cv.getContext('2d');
+const fades=[...hero.querySelectorAll('.jh-fade')],cue=hero.querySelector('.jh-scroll'),cards=[...hero.querySelectorAll('.jh-card')],endCap=hero.querySelector('.jh-end');
+let W=1,H=1,mobile=false,dpr=1,S=1;
+function layout(){
+  W=stage.clientWidth;H=stage.clientHeight;mobile=W<=720;dpr=Math.min(devicePixelRatio,2);
+  cv.width=W*dpr;cv.height=H*dpr;
+  const bh=mobile?Math.min(H*.6,(W*.8/830)*IH):H*.8;S=bh/IH;
+}
+addEventListener('resize',layout);layout();
+
+/* small digital cards (wireframes) that come out of the jar */
+const N=30,notes=[];
+for(let i=0;i<N;i++){const r=Math.random;notes.push({d:i/N*.5+r()*.08,tx:(r()-.5)*1.7,ty:-.05-r()*.55,s:.7+r()*.6,rot:(r()-.5)*1.2,vr:(r()-.5)*3,flip:r()*6.28,vf:1+r()*3,sway:r()*6.28,k:i%3})}
+function drawNote(x,y,w,h,rot,flip,a,k){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);const c=Math.cos(flip);ctx.scale(Math.max(.15,Math.abs(c)),1);
+  ctx.globalAlpha=a;ctx.strokeStyle='#fff';ctx.lineWidth=1;
+  ctx.strokeRect(-w/2,-h/2,w,h);
+  ctx.globalAlpha=a*.6;ctx.beginPath();
+  if(k===0){ctx.moveTo(-w*.35,-h*.2);ctx.lineTo(w*.1,-h*.2);ctx.moveTo(-w*.35,h*.1);ctx.lineTo(w*.3,h*.1)}
+  else if(k===1){ctx.rect(-w*.35,-h*.3,w*.7,h*.35);ctx.moveTo(-w*.35,h*.25);ctx.lineTo(w*.05,h*.25)}
+  else{ctx.arc(-w*.22,0,h*.18,0,6.29);ctx.moveTo(-w*.02,-h*.1);ctx.lineTo(w*.32,-h*.1);ctx.moveTo(-w*.02,h*.12);ctx.lineTo(w*.2,h*.12)}
+  ctx.stroke();ctx.restore();
+}
+let mx=0,my=0,px=0,py=0,visible=true,start=null;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+new IntersectionObserver(([e])=>{visible=e.isIntersecting}).observe(hero);
+function progress(){const r=hero.getBoundingClientRect(),s=r.height-innerHeight;return s>0?clamp(-r.top/s):0}
+
+function frame(now){
+  requestAnimationFrame(frame);if(!visible)return;
+  const t=now/1000,p=progress();if(start===null)start=t;
+  const d=reduce?1:clamp((t-start)/2.6);
+  const intro=seg(p,0,.12),turn=easeIO(seg(p,.02,.3)),move=easeIO(seg(p,.3,.45)),unscrew=seg(p,.3,.42),fly=easeIO(seg(p,.4,.54)),out=seg(p,.5,.88),end=seg(p,.86,.96);
+  px=lerp(px,mx,.06);py=lerp(py,my,.06);
+  const breathe=reduce?1:1+Math.sin(t*.9)*.006;
+  const sc=lerp(1,mobile?.78:.82,move)*breathe,s=S*sc;
+  const cx=W/2+px*14*(1-move),cy=H*(mobile?.4:.47)+py*10*(1-move)+lerp(0,mobile?H*.04:H*.03,move);
+  const ox=cx-IW/2*s,oy=cy-IH/2*s;
+  /* scroll turns the jar a full revolution, on top of its slow idle spin */
+  const rot=(reduce?0:t*.25)+turn*Math.PI*2+px*.4;
+  const wig=reduce?0:Math.sin(unscrew*Math.PI*6)*(1-unscrew)*.04;
+  const lid={dx:fly*IW*.1,dy:-easeIO(unscrew)*55-fly*IH*1.2,r:wig+fly*.35,a:1-Math.pow(fly,2.2)};
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+  LA.jar(ctx,{dpr,S:s,ox,oy,t,rot,d,lid,mouth:clamp(unscrew*3),ring:1-out*.6,ringR:mobile?455:560});
+
+  /* cards fly out of the mouth */
+  const mxs=ox+1000*s,mys=oy+172*s;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const nw=mobile?22:32,nh=nw*.68;
+  for(const n of notes){
+    const e=clamp((out-n.d)/.5);if(e<=0)continue;
+    const up=ease(clamp(e*2.2)),spread=ease(clamp((e-.18)/.82));
+    const x=mxs+n.tx*W*.5*spread+Math.sin(n.sway+t)*6*spread;
+    const y=mys-up*H*.14+n.ty*H*spread+(reduce?0:Math.sin(t*1.3+n.sway)*5*spread);
+    drawNote(x,y,nw*n.s,nh*n.s,n.rot+e*n.vr,n.flip+e*n.vf*3+(reduce?0:t*.6*spread),clamp(e*8)*(1-spread*.35),n.k);
+  }
+
+  fades.forEach(f=>{f.style.opacity=1-intro;f.style.transform=`translate3d(0,${-intro*50}px,0)`});
+  if(cue)cue.style.opacity=1-seg(p,0,.06);
+  endCap.style.opacity=end;endCap.style.transform=`translate3d(0,${(1-end)*24}px,0)`;
+  const tg=mobile?[[.26,.2],[.74,.2],[.26,.62],[.74,.62]]:[[.19,.3],[.81,.28],[.18,.7],[.82,.68]];
+  cards.forEach((c,i)=>{
+    const e=ease(seg(p,.56+i*.06,.76+i*.06)),cw=c.offsetWidth,ch=c.offsetHeight;
+    const x=lerp(mxs,tg[i][0]*W,e)-cw/2,y=lerp(mys,tg[i][1]*H,e)-ch/2-Math.sin(Math.PI*e)*H*.12;
+    c.style.opacity=clamp(e*5);
+    c.style.transform=`translate3d(${x}px,${y}px,0) scale(${.15+.85*e}) rotate(${(1-e)*(i%2?16:-16)+(i%2?2:-2)*e}deg)`;
+  });
+}
+requestAnimationFrame(frame);
+})();
+
+/* ---------- 2. problem: the jar comes apart; the pieces don't connect ---------- */
+(()=>{
+const fig=document.querySelector('.problem .fig');if(!fig)return;
+const {clamp,easeIO,seg,reduce,IW,IH,JX}=LA;
+const narrow=matchMedia('(max-width:720px)');
+const cv=fig.querySelector('canvas'),c=cv.getContext('2d'),close=document.querySelector('.problem .close');
+const P={L:[-260,40,-.22],R:[250,-30,.2],base:[-40,170,.12],shoulder:[90,-120,-.14],top:[-150,-60,.1],bot:[170,90,-.09],lid:[60,-300,.45],mer:[0,0,0]};
+const words=[['WEBSITE',-.3,-.36],['ADS',.32,-.18],['FOLLOW-UP',-.24,.3],['BRAND',.3,.38]];
+function frame(now){
+  requestAnimationFrame(frame);if(!LA.onScreen(fig))return;
+  const t=now/1000,{w,h,dpr}=LA.fit(cv),r=fig.getBoundingClientRect();
+  const q=clamp((innerHeight-r.top)/(innerHeight+r.height));
+  /* apart while the pains are read, back together when "JAR fixes the whole path" arrives */
+  const ct=close?close.getBoundingClientRect().top:1e9,tog=easeIO(narrow.matches?clamp((innerHeight*.8-ct)/(innerHeight*.25)):clamp((innerHeight-ct)/(innerHeight*.5)));
+  const A=(reduce?1:narrow.matches?easeIO(clamp((innerHeight*.85-r.top)/(innerHeight*.6))):easeIO(seg(q,.12,.45)))*(1-tog);
+  const S=Math.min(w*.62/830,h*.5/1100),ox=w/2-JX*S,oy=h/2-560*S;
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
+  const fl=k=>reduce?0:Math.sin(t*.7+k)*A;
+  LA.jar(c,{dpr,S,ox,oy,t,rot:reduce?0:t*.15,d:1,ring:tog,ringR:520,mouth:0,
+    frag:n=>{const v=P[n];return n==='mer'?{dx:0,dy:0,r:0,a:1-A*.85}:{dx:v[0]*A+fl(v[0])*14,dy:v[1]*A+fl(v[1])*10,r:v[2]*A+fl(v[2])*.03,a:1-A*.25}}});
+  /* the services, each on its own, with a dead-end line */
+  c.setTransform(dpr,0,0,dpr,0,0);c.font=`500 ${Math.max(10,w*.032)}px "Geist Mono", monospace`;c.textBaseline='middle';
+  words.forEach(([s,x,y],i)=>{
+    const X=w/2+x*w+fl(i)*6,Y=h/2+y*h+fl(i+2)*5,a=A;
+    c.globalAlpha=a;c.fillStyle='#fff';c.textAlign=x<0?'left':'right';c.fillText(s,X,Y);
+    c.strokeStyle='#fff';c.globalAlpha=a*.5;c.lineWidth=1;c.setLineDash([2,4]);c.beginPath();
+    const dir=x<0?1:-1,tw=c.measureText(s).width;c.moveTo(X+dir*(tw+8),Y);c.lineTo(X+dir*(tw+8+w*.08*A),Y);c.stroke();c.setLineDash([]);
+    c.globalAlpha=a*.8;c.beginPath();c.arc(X+dir*(tw+8+w*.08*A)+dir*3,Y,2.5,0,6.29);c.stroke();
+  });
+  c.globalAlpha=1;
+}
+requestAnimationFrame(frame);
+})();
+
+/* ---------- 3. services: one figure, morphing from service to service ---------- */
+(()=>{
+const acc=document.querySelector('.system [data-acc]');if(!acc)return;
+const {clamp,easeIO,reduce,BLUE}=LA;
+const holders=[...acc.querySelectorAll('.acc-body .img')];
+const cv=document.createElement('canvas');cv.className='morph';cv.setAttribute('aria-hidden','true');const c=cv.getContext('2d');
+const N=1500;
+/* each shape: lines (polylines in 3D) and dots; accent marks the one blue thing */
+const circle=(r,z=0,n=96,y0=0)=>Array.from({length:n+1},(_,i)=>{const a=i/n*Math.PI*2;return[r*Math.cos(a),y0+r*Math.sin(a),z]});
+const L=(a,b)=>[a,b];
+function shapes(){
+  /* brand: one jar, a wireframe that turns in 3D, with a single blue dot inside */
+  const prof=[[.5,-.74],[.5,-.56],[.46,-.52],[.46,-.46],[.6,-.38],[.64,-.28],[.64,.58],[.6,.68],[.5,.72]];
+  const ring=(r,y,n=72)=>Array.from({length:n+1},(_,i)=>{const a=i/n*Math.PI*2;return[r*Math.cos(a),y,r*Math.sin(a)]});
+  const brand={lines:[ring(.5,-.74),ring(.5,-.56),ring(.5,-.68,60),ring(.5,-.62,60),ring(.46,-.49,60),ring(.6,-.38),ring(.64,-.28),ring(.64,.15),ring(.64,.58),ring(.5,.72,60)],dots:[],accent:[[0,.12,0,.08]]};
+  for(let k=0;k<12;k++){const a=k/12*Math.PI*2,c_=Math.cos(a),s_=Math.sin(a);brand.lines.push(prof.map(([r,y])=>[r*c_,y,r*s_]))}
+  const W_=.85,H_=1.05,web={lines:[[[-W_,-H_,0],[W_,-H_,0],[W_,H_,0],[-W_,H_,0],[-W_,-H_,0]],L([-W_,-H_+.2,0],[W_,-H_+.2,0]),
+    L([-.65,-.55,0],[.5,-.55,0]),L([-.65,-.38,0],[.2,-.38,0]),[[-.65,0,0],[.65,0,0],[.65,.55,0],[-.65,.55,0],[-.65,0,0]],
+    L([-.65,.78,0],[-.1,.78,0]),L([.1,.78,0],[.65,.78,0])],dots:[[-.75,-H_+.1,0,.025],[-.66,-H_+.1,0,.025],[-.57,-H_+.1,0,.025]],
+    accent:[],accentLine:[[-.65,-.15,0],[-.2,-.15,0]]};
+  const ads={lines:[],dots:[],accent:[]};
+  for(let i=0;i<9;i++)for(let j=0;j<9;j++){const x=(i-4)/4*.95,z=(j-4)/4*.95;if(i===6&&j===3)continue;ads.dots.push([x,.55,z,.02])}
+  ads.lines.push(L([(6-4)/4*.95,.55,(3-4)/4*.95],[(6-4)/4*.95,-.35,(3-4)/4*.95]));
+  ads.accent=[[(6-4)/4*.95,-.4,(3-4)/4*.95,.07]];
+  const arc=[];for(let i=0;i<=80;i++){const u=i/80;arc.push([-.75+1.5*u,-.55*Math.sin(Math.PI*u),0])}
+  const fol={lines:[circle(.16,0,40).map(p=>[p[0]-.75,p[1],0]),circle(.16,0,40).map(p=>[p[0]+.75,p[1],0]),arc],dots:[[-.75,0,0,.04],[.75,0,0,.04]],accent:[],pulse:arc};
+  return[brand,web,ads,fol];
+}
+function sample(sh){
+  const pts=[],acc=[];
+  const all=[...sh.lines];if(sh.accentLine)all.push(sh.accentLine);
+  const segs=[];all.forEach((pl,k)=>{for(let i=0;i<pl.length-1;i++){const a=pl[i],b=pl[i+1];segs.push([a,b,Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),sh.accentLine&&k===all.length-1])}});
+  const edgeN=sh.edge&&sh.edge.length?640:0,dotN=sh.dots.length*14+(sh.accent.length?90:0),lineN=N-dotN-edgeN,total=segs.reduce((s,x)=>s+x[2],0);
+  segs.forEach(([a,b,l,isA])=>{const n=Math.max(1,Math.round(lineN*l/total));for(let i=0;i<n;i++){const u=(i+Math.random())/n;pts.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]);acc.push(isA?1:0)}});
+  sh.dots.forEach(([x,y,z,r])=>{for(let i=0;i<14;i++){const a=i/14*6.283;pts.push([x+r*Math.cos(a),y+(Math.abs(z)>0||y>.5?0:r*Math.sin(a)),z+(y>.5?r*Math.sin(a):0)]);acc.push(0)}});
+  for(let i=0;i<edgeN;i++){const q=sh.edge[Math.floor(Math.random()*sh.edge.length)];pts.push([q[0]+(Math.random()-.5)*.006,q[1]+(Math.random()-.5)*.006,0]);acc.push(0)}
+  sh.accent.forEach(([x,y,z,r])=>{for(let i=0;i<90;i++){const a=i*2.39996,v=1-2*(i+.5)/90,q=Math.sqrt(1-v*v),rr=r*Math.cbrt(((i*37)%90+.5)/90);pts.push([x+rr*q*Math.cos(a),y+rr*v,z+rr*q*Math.sin(a)]);acc.push(1)}});
+  while(pts.length<N){const i=Math.floor(Math.random()*pts.length);pts.push(pts[i].slice());acc.push(acc[i])}
+  pts.length=N;acc.length=N;
+  /* shuffle so the morph is a cloud, not a wipe */
+  const idx=[...Array(N).keys()].sort(()=>Math.random()-.5);
+  return{p:idx.map(i=>pts[i]),a:idx.map(i=>acc[i]),pulse:sh.pulse};
+}
+const SH=shapes().map(sample);
+let cur=0,from=SH[0].p.map(v=>v.slice()),fromA=SH[0].a,st=-9;
+const pos=from.map(v=>v.slice());
+function go(i){if(i===cur&&st>0)return;from=pos.map(v=>v.slice());fromA=SH[cur].a;cur=i;st=performance.now()/1000;holders[i].prepend(cv)}
+function sync(){const items=[...acc.querySelectorAll('.acc-item')],i=items.findIndex(x=>x.classList.contains('open'));if(i>=0)go(i)}
+acc.addEventListener('click',()=>setTimeout(sync,0));
+holders[0].prepend(cv);sync();
+function frame(now){
+  requestAnimationFrame(frame);if(!LA.onScreen(cv))return;
+  const t=now/1000,{w,h,dpr}=LA.fit(cv),k=reduce?1:clamp((t-st)/1.4);
+  const T=SH[cur];
+  const ry=reduce?.4:cur===0?t*.35:Math.sin(t*.35)*.55+(cur===2?.6:0),rx=cur===2?-.55:cur===0?-.32:-.12,cy=Math.cos(ry),sy=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx);
+  const R=Math.min(w,h)*.38,f=3.2;
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+  for(let i=0;i<N;i++){
+    const e=easeIO(clamp(k*1.35-(i/N)*.35)),a=from[i],b=T.p[i];
+    const x=a[0]+(b[0]-a[0])*e,y=a[1]+(b[1]-a[1])*e,z=a[2]+(b[2]-a[2])*e;pos[i][0]=x;pos[i][1]=y;pos[i][2]=z;
+    /* gentle turn in 3D */
+    let X=x*cy+z*sy,Z=-x*sy+z*cy,Y=y*cxr-Z*sxr;Z=y*sxr+Z*cxr;
+    const pz=f/(f+Z),sx=w/2+X*R*pz,syy=h/2+Y*R*pz;
+    const blue=(e>.6?T.a[i]:fromA[i]);
+    c.globalAlpha=clamp(.35+.65*pz*(1-Z*.3));
+    c.fillStyle=blue?BLUE:'#fff';
+    const s=blue?1.8:1.15;c.fillRect(sx-s/2,syy-s/2,s,s);
+  }
+  /* follow-up: a blue pulse runs from one point to the other */
+  if(T.pulse&&k>.8){
+    const u=(t*.45)%1,pl=T.pulse,j=Math.floor(u*(pl.length-1)),q=pl[j];
+    let X=q[0]*cy+q[2]*sy,Z=-q[0]*sy+q[2]*cy,Y=q[1]*cxr-Z*sxr;Z=q[1]*sxr+Z*cxr;const pz=f/(f+Z);
+    c.globalAlpha=clamp((k-.8)*5);c.fillStyle=BLUE;c.beginPath();c.arc(w/2+X*R*pz,h/2+Y*R*pz,4,0,6.29);c.fill();
+    c.globalAlpha*=.25;c.beginPath();c.arc(w/2+X*R*pz,h/2+Y*R*pz,11,0,6.29);c.fill();
+  }
+  c.globalAlpha=1;
+}
+requestAnimationFrame(frame);
+})();
+
+/* ---------- 4. process: one line runs through the four steps ---------- */
+(()=>{
+const list=document.querySelector('.process .steps');if(!list)return;
+const steps=[...list.children],NS='http://www.w3.org/2000/svg';
+const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','steps-line');svg.setAttribute('aria-hidden','true');
+const base=document.createElementNS(NS,'path'),line=document.createElementNS(NS,'path'),head=document.createElementNS(NS,'circle');
+base.setAttribute('class','sl-base');line.setAttribute('class','sl-line');head.setAttribute('class','sl-head');head.setAttribute('r','5');
+svg.append(base,line);const nodes=steps.map(()=>{const n=document.createElementNS(NS,'circle');n.setAttribute('r','5');n.setAttribute('class','sl-node');svg.append(n);return n});svg.append(head);
+list.append(svg);
+let pts=[],len=1;const dcache=[];
+function build(){
+  const r0=list.getBoundingClientRect();
+  pts=steps.map(s=>{const r=s.getBoundingClientRect();return[r.left-r0.left+5,r.top-r0.top]});
+  const last=steps.at(-1).getBoundingClientRect();
+  const oneCol=steps.every(s=>Math.abs(s.getBoundingClientRect().left-steps[0].getBoundingClientRect().left)<2);
+  const end=oneCol?[pts[0][0],last.bottom-r0.top]:[last.right-r0.left,last.top-r0.top];
+  let d=`M${pts[0][0]},${pts[0][1]}`;
+  /* a staircase: run along the top of each step, then drop to the next one, so the line never crosses a number */
+  for(let i=1;i<pts.length;i++){const [x,y]=pts[i],[px,py]=pts[i-1];if(Math.abs(x-px)>2)d+=` L${x},${py}`;d+=` L${x},${y}`}
+  d+=` L${end[0]},${end[1]}`;
+  base.setAttribute('d',d);line.setAttribute('d',d);len=line.getTotalLength();dcache.length=0;line.style.strokeDasharray=len;
+  nodes.forEach((n,i)=>{n.setAttribute('cx',pts[i][0]);n.setAttribute('cy',pts[i][1])});
+}
+addEventListener('resize',build);addEventListener('load',build);build();
+function tick(){
+  requestAnimationFrame(tick);if(!LA.onScreen(list))return;
+  const r=list.getBoundingClientRect(),q=LA.clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.3));
+  const L=len*q;line.style.strokeDashoffset=len-L;
+  const p=line.getPointAtLength(L);head.setAttribute('cx',p.x);head.setAttribute('cy',p.y);head.style.opacity=q>0&&q<1?1:0;
+  nodes.forEach((n,i)=>{n.classList.toggle('on',q>0&&(i===0?q>0:L>=distTo(i)))});
+}
+function distTo(i){if(dcache[i]!=null&&dcache.len===len)return dcache[i];
+  /* walk the path to find where it reaches node i */
+  let best=0,bd=1e9;for(let s=0;s<=len;s+=4){const p=line.getPointAtLength(s),dd=Math.hypot(p.x-pts[i][0],p.y-pts[i][1]);if(dd<bd){bd=dd;best=s}}
+  dcache[i]=best;dcache.len=len;return best}
+requestAnimationFrame(tick);
+})();
+
+</script>
+
+<script src="consent.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAR. — highlight options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Geist+Mono:wght@400;500&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F5F1;--ink:#141414;--graphite:#282828;--blue:#2D4B93;--lite:#7F96FF;--bright:#2947D9;--mute:#777}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font-family:"Host Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+header{padding:40px clamp(16px,3vw,48px) 24px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+header h1{font-size:clamp(28px,3vw,44px);font-weight:500;letter-spacing:-.04em}
+header p{max-width:52ch;color:rgba(246,245,241,.6);font-size:15px;line-height:1.45}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid rgba(246,245,241,.14)}
+.opt>div{padding:clamp(28px,4vw,64px) clamp(16px,3vw,48px);display:flex;flex-direction:column;gap:28px}
+.opt .cream{background:var(--paper);color:var(--ink)}
+.tag{display:flex;gap:14px;align-items:baseline}
+.tag b{font-family:"Geist Mono",monospace;font-weight:500;font-size:12px;border:1px solid currentColor;border-radius:99px;padding:3px 9px}
+.tag span{font-size:15px;opacity:.7}
+h2{font-size:clamp(34px,4.2vw,68px);letter-spacing:-.045em;line-height:.95}
+.note{font-size:14px;line-height:1.45;opacity:.6;max-width:46ch}
+.rec{color:var(--lite)}
+/* A: thin + blue */
+.a h2{font-weight:500}.a em{font-style:normal;font-weight:300}
+.a .dark em{color:var(--lite)}.a .cream em{color:var(--blue)}
+/* B: bold + blue */
+.b h2{font-weight:300}.b em{font-style:normal;font-weight:700}
+.b .dark em{color:var(--lite)}.b .cream em{color:var(--blue)}
+/* C: the logo weight */
+.c h2{font-weight:500}.c em{font-style:normal;font-family:"Montserrat",sans-serif;font-weight:900;letter-spacing:-.02em;font-size:.86em}
+.c .dark em{color:var(--lite)}.c .cream em{color:var(--blue)}
+/* D: no blue, quieter grey */
+.d h2{font-weight:500}.d em{font-style:normal;font-weight:500}
+.d .dark em{color:rgba(246,245,241,.38)}.d .cream em{color:rgba(20,20,20,.35)}
+@media (max-width:760px){.opt{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Highlight options</h1>
+  <p>Same headlines as on the site, on black and on cream. Each option replaces the italic serif with sans serif, using weight and colour only.</p>
+</header>
+
+<section class="opt a">
+  <div class="dark">
+    <div class="tag"><b>A</b><span>Thin + blue <span class="rec">· my pick</span></span></div>
+    <h2>Most small businesses don't have a marketing problem. They have a <em>disconnected</em> one.</h2>
+    <p class="note">Headline Medium, highlight Light 300 in light blue. Echoes the thin lines of the visuals; reads calm and premium.</p>
+  </div>
+  <div class="cream">
+    <h2>Clear packages. <em>Honest</em> prices.</h2>
+    <h2 style="font-size:clamp(26px,2.6vw,40px)">From first call to first lead in <em>four</em> steps.</h2>
+  </div>
+</section>
+
+<section class="opt b">
+  <div class="dark">
+    <div class="tag"><b>B</b><span>Bold + blue</span></div>
+    <h2>Most small businesses don't have a marketing problem. They have a <em>disconnected</em> one.</h2>
+    <p class="note">Headline Light 300, highlight Bold 700 in light blue. Louder, more “digital agency”; the highlight jumps out first.</p>
+  </div>
+  <div class="cream">
+    <h2>Clear packages. <em>Honest</em> prices.</h2>
+    <h2 style="font-size:clamp(26px,2.6vw,40px)">From first call to first lead in <em>four</em> steps.</h2>
+  </div>
+</section>
+
+<section class="opt c">
+  <div class="dark">
+    <div class="tag"><b>C</b><span>The logo weight</span></div>
+    <h2>Most small businesses don't have a marketing problem. They have a <em>disconnected</em> one.</h2>
+    <p class="note">Highlight set in Montserrat Black, the font of the JAR. logo, in blue. Strongest brand link, but heavy if used often.</p>
+  </div>
+  <div class="cream">
+    <h2>Clear packages. <em>Honest</em> prices.</h2>
+    <h2 style="font-size:clamp(26px,2.6vw,40px)">From first call to first lead in <em>four</em> steps.</h2>
+  </div>
+</section>
+
+<section class="opt d">
+  <div class="dark">
+    <div class="tag"><b>D</b><span>Grey, no blue</span></div>
+    <h2>Most small businesses don't have a marketing problem. They have a <em>disconnected</em> one.</h2>
+    <p class="note">Same weight, the highlight fades to grey, like “Senior work.” on the site now. Most minimal; blue stays only in the logo dot and lines.</p>
+  </div>
+  <div class="cream">
+    <h2>Clear packages. <em>Honest</em> prices.</h2>
+    <h2 style="font-size:clamp(26px,2.6vw,40px)">From first call to first lead in <em>four</em> steps.</h2>
+  </div>
+</section>
+</body>
+</html>

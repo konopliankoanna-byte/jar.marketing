@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study — JAR.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Geist+Mono:wght@400;500&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--graphite:#282828;--paper:#F6F5F1;--accent-lite:#7F96FF;--mute-d:rgba(246,245,241,.55);--line-d:rgba(246,245,241,.16);
+  --f-sans:"Host Grotesk",ui-sans-serif,system-ui,sans-serif;--f-mono:"Geist Mono",ui-monospace,monospace;--pad:clamp(20px,3vw,42px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font-family:var(--f-sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.mute{color:var(--mute-d)}
+.logo{font-family:Montserrat,sans-serif;font-weight:900;letter-spacing:.03em;text-transform:uppercase;font-size:26px}
+.logo i{font-style:normal;color:var(--accent-lite)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);background:rgba(20,20,20,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-d)}
+.back{font-size:14px;display:inline-flex;gap:8px;align-items:center;border:1px solid currentColor;border-radius:999px;padding:9px 16px;transition:color .25s}
+.back:hover{color:var(--accent-lite)}
+.hero{position:relative;height:min(78svh,820px);overflow:hidden;margin-top:0}
+.hero img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity 1.2s var(--ease),transform 2.4s var(--ease)}
+.hero img.in{opacity:1;transform:none}
+.hero{transition:height 1s cubic-bezier(.7,0,.2,1)}
+/* arriving from a work card: start full screen and settle into place */
+.from-work .hero{height:100svh}
+.from-work .hero img{opacity:1;transform:none;transition:none}
+.from-work .bar{transform:translateY(-100%);transition:transform .6s .5s cubic-bezier(.2,.7,.1,1)}
+.from-work .hero::after,.from-work .hero-in{opacity:0;transition:opacity .8s .4s}
+.from-work.settled .hero{height:min(78svh,820px)}
+.from-work.settled .bar{transform:none}
+.from-work.settled .hero::after,.from-work.settled .hero-in{opacity:1}
+.bar{z-index:5}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.1) 40%,rgba(20,20,20,.95))}
+.hero-in{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:var(--pad)}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid currentColor;border-radius:999px;padding:5px 10px}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.client{color:var(--accent-lite)}
+h1{font-size:clamp(56px,10vw,180px);font-weight:500;letter-spacing:-.055em;line-height:.86;margin-top:18px}
+.wrap{padding:clamp(56px,8vw,120px) var(--pad)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line-d);padding-top:24px}
+.meta div{display:flex;flex-direction:column;gap:8px}
+.meta .v{font-size:18px}
+.lead{font-size:clamp(24px,3vw,44px);letter-spacing:-.03em;line-height:1.1;max-width:24ch;margin:clamp(48px,7vw,100px) 0}
+.sec{display:grid;grid-template-columns:1fr 2fr;gap:24px;border-top:1px solid var(--line-d);padding:32px 0}
+.sec p,.sec li{font-size:18px;line-height:1.5;color:var(--mute-d);max-width:56ch}
+.sec ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.sec li{border:1px solid var(--line-d);border-radius:999px;padding:8px 14px;font-size:15px;color:var(--paper)}
+.soon{display:flex;gap:10px;align-items:center}
+.soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-lite)}
+.cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(56px,8vw,120px);padding:clamp(28px,4vw,48px);background:var(--graphite);border:1px solid var(--line-d);border-radius:20px}
+.cta h2{font-size:clamp(28px,3.4vw,52px);font-weight:500;letter-spacing:-.035em;line-height:1}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 8px 8px 22px;font-weight:500}
+.btn .dot{width:36px;height:36px;border-radius:50%;background:#2D4B93;color:var(--paper);display:grid;place-items:center}
+.next{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line-d);margin-top:clamp(56px,8vw,120px);padding-top:24px}
+.next a{font-size:clamp(28px,4vw,64px);letter-spacing:-.04em;transition:color .25s}
+.next a:hover{color:var(--accent-lite)}
+@media (max-width:720px){.meta{grid-template-columns:1fr}.sec{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hero img{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>try{const k=sessionStorage.getItem('jar-expand');if(k){document.documentElement.classList.add('from-work');sessionStorage.removeItem('jar-expand')}}catch(_){}</script>
+<header class="bar"><a href="index.html" class="logo" aria-label="JAR home">jar<i>.</i></a><a href="index.html#work" class="back" id="back">← Back to site</a></header>
+<main>
+  <section class="hero"><img id="img" alt=""><div class="hero-in"><span id="tag" class="tag mono"></span><h1 id="title"></h1></div></section>
+  <div class="wrap">
+    <div class="meta mono">
+      <div><span class="mute">Industry</span><span class="v" id="ind" style="font-family:var(--f-sans);text-transform:none;letter-spacing:0"></span></div>
+      <div><span class="mute">Scope</span><span class="v" id="scope" style="font-family:var(--f-sans);text-transform:none;letter-spacing:0"></span></div>
+      <div><span class="mute">Status</span><span class="v" id="status" style="font-family:var(--f-sans);text-transform:none;letter-spacing:0"></span></div>
+    </div>
+    <p class="lead" id="line"></p>
+    <div class="sec"><span class="mono mute">What we built</span><ul id="built"></ul></div>
+    <div class="sec"><span class="mono mute">The full story</span><p class="soon">We're putting the full case study together: the brief, the work, and the results. Check back soon.</p></div>
+    <div class="cta"><h2>Want this for your business?</h2><a href="index.html#contact" class="btn">Book a free strategy call <span class="dot">→</span></a></div>
+    <div class="next"><span class="mono mute">Next project</span><a id="next" href="#"></a></div>
+  </div>
+</main>
+<script>
+const U=id=>`https://images.unsplash.com/photo-${id}?w=2000&q=80&auto=format&fit=crop`;
+const P=[
+  {slug:'gusina',t:"Gusin'a",tag:'Client project',client:true,ind:"Handknit kids' clothing",scope:'Brand · Ad creative · Meta Ads',line:'A warm, handmade brand story told through scroll-stopping Meta ads.',img:'1638081630277-bfe0ceef6601'},
+  {slug:'haven-dental',t:'Haven Dental',tag:'Concept study',ind:'Dental',scope:'Brand · Website · Follow-up',line:'A calm, modern brand and a website that makes booking the first visit easy.',img:'1704455306251-b4634215d98f'},
+  {slug:'ridgeline',t:'Ridgeline',tag:'Concept study',ind:'Roofing · Home services',scope:'Brand · Website · Google Ads · Follow-up',line:'A trustworthy local brand and a lead system that answers every call.',img:'1632759145351-1d592919f522'},
+  {slug:'corner-cafe',t:'Corner Café',tag:'Concept study',ind:'Food & hospitality',scope:'Brand · Social · Website',line:"From forgettable to the neighborhood's favorite: a full café rebrand.",img:'1637514531876-d9ea3d4b72f7'}
+];
+const slug=new URLSearchParams(location.search).get('p');
+let i=Math.max(0,P.findIndex(x=>x.slug===slug));const p=P[i];
+document.title=`${p.t} — Case study — JAR.`;
+try{sessionStorage.setItem('jar-work',p.slug)}catch(_){}   /* back on the site, Work opens on this project */
+const $=id=>document.getElementById(id);
+$('title').textContent=p.t;$('tag').textContent=p.tag;$('tag').classList.toggle('client',!!p.client);
+$('ind').textContent=p.ind;$('scope').textContent=p.scope;$('status').textContent=p.tag;$('line').textContent=p.line;
+p.scope.split(' · ').forEach(s=>{const li=document.createElement('li');li.textContent=s;$('built').append(li)});
+const im=$('img');im.onload=()=>im.classList.add('in');im.src=U(p.img);
+if(document.documentElement.classList.contains('from-work'))requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>document.documentElement.classList.add('settled'),120)));
+const n=P[(i+1)%P.length];$('next').textContent=n.t+' →';$('next').href=`case.html?p=${n.slug}`;
+</script>
+</body>
+</html>
